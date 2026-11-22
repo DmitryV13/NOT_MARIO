@@ -6,11 +6,13 @@
 #include <string>
 #include <cstdlib>
 #include <chrono>
-#include <cstdlib>
 #include <random>
 #include <cmath>
 #include <fstream>
 #include <functional>
+#include <algorithm>
+#include <iterator>
+#include <memory>
 
 using std::vector;
 using std::pair;
