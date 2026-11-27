@@ -76,6 +76,6 @@ private:
     // Opening order; the last window is on top.
     std::vector<std::string> m_open;
     std::vector<std::function<void()>> m_queue;
-    bool m_debug = true;
+    bool m_debug = false;
     int m_layoutCount = 0;
 };

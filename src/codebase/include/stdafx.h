@@ -13,6 +13,12 @@
 #include <algorithm>
 #include <iterator>
 #include <memory>
+#include <optional>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <utility>
+#include <ctime>
 
 using std::vector;
 using std::pair;

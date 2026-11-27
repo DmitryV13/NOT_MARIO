@@ -55,6 +55,11 @@ public:
     Insets getPadding() const { return m_padding; }
     Vector2f desired() const { return m_desired; }
     bool isVisible() const { return m_visible; }
+    bool isEffectivelyVisible() const {
+        for (const Widget* w = this; w; w = w->m_parent)
+            if (!w->m_visible) return false;
+        return true;
+    }
     FloatRect rect() const { return m_rect; }
 
     // --- PASS 1: measure (bottom-up) "how much space do I need?" ---
