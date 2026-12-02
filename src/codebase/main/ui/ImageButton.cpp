@@ -13,7 +13,7 @@
 			shape.setOutlineThickness(3.f);
 			shape.setOutlineColor(Color::Black);
 		}
-		btn_image = new Sprite(Global::dummyTexture);
+		btn_image = new Sprite(Environment::dummyTexture);
 		btn_image->setTexture(t_manager->getTexture(index, name));
 		float img_max_height = (shape.getSize().y * 80) / 100;
 		btn_image->setScale(Vector2(img_max_height/btn_image->getLocalBounds().size.y, img_max_height / btn_image->getLocalBounds().size.y));

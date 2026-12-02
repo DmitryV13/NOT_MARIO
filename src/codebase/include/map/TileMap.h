@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "map/Tile.h"
 #include "map/TileAnim.h"
 #include "map/TileFactory.h"
@@ -18,7 +18,7 @@ private:
 	
 	int bim = 2;
 	sf::Texture background_T;
-	sf::Sprite backround_S{ Global::dummyTexture };
+	sf::Sprite backround_S{ Environment::dummyTexture };
 	bool background_loaded = false;
 
 	Tile ****tilemap;

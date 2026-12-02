@@ -1,12 +1,12 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "map/enums/OBJECT_TYPE.h"
 
 class Object
 {
 protected:
 	sf::Texture object_T;
-	sf::Sprite	object_S{ Global::dummyTexture };
+	sf::Sprite	object_S{ Environment::dummyTexture };
 	std::string objectName;
 
 	short int texture_size_W;

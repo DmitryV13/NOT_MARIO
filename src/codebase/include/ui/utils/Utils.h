@@ -17,6 +17,7 @@ struct Insets {
     Insets() = default;
     Insets(float all) : l(all), t(all), r(all), b(all) {}
     Insets(float h, float v) : l(h), t(v), r(h), b(v) {}
+    Insets(float hl, float vt, float hr, float vb) : l(hl), t(vt), r(hr), b(vb) {}
 };
 
 enum class Align { Start, Center, End, Stretch };

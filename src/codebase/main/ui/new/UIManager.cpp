@@ -1,6 +1,16 @@
 #include "stdafx.h"
 #include "ui/new/UIManager.h"
 
+// ---------------------------------------------------------------------
+// background image
+// ---------------------------------------------------------------------
+namespace {
+
+    constexpr const char* kBackgroundId = "__background";       // reserved id: don't use it for your own widgets
+
+} // namespace
+
+
 UIManager::UIManager(sf::Vector2f size)
     : m_root(std::make_unique<Root>()), m_size(size) {
 }
@@ -8,6 +18,19 @@ UIManager::UIManager(sf::Vector2f size)
 UIManager::~UIManager() = default;
 
 Root& UIManager::root() { return *m_root; }
+
+// ---------------------------------------------------------------------
+// finding widgets
+// ---------------------------------------------------------------------
+Widget* UIManager::find(const std::string& id) {
+    return m_root->find(id);
+}
+
+Widget* UIManager::find(const std::string& windowName, const std::string& id) {
+    auto it = m_windows.find(windowName);
+    if (it == m_windows.end()) return nullptr;
+    return it->second.overlay->find(id);                    // the overlay itself has the id == windowName
+}
 
 Box& UIManager::createWindow(const std::string& name, sf::Vector2f size, sf::Color dim) {
     auto found = m_windows.find(name);
@@ -105,6 +128,9 @@ void UIManager::resize(float width, float height) {
 }
 
 bool UIManager::handleEvent(const sf::Event& e) {
+    if (const auto* mv = e.getIf<sf::Event::MouseMoved>()) m_mousePos = mv->position;
+    else if (const auto* pr = e.getIf<sf::Event::MouseButtonPressed>()) m_mousePos = pr->position;
+    else if (const auto* rl = e.getIf<sf::Event::MouseButtonReleased>()) m_mousePos = rl->position;
     if (const auto* key = e.getIf<sf::Event::KeyPressed>()) {
         if (key->code == sf::Keyboard::Key::Escape && anyOpen()) {
             closeTop();
@@ -130,10 +156,38 @@ void UIManager::update(float dt) {
     if (m_root->dirty()) {
         m_root->updateLayout(m_size);
         ++m_layoutCount;
+        refreshHover();
     }
 }
 
 void UIManager::draw(sf::RenderTarget& target) {
     m_root->draw(target);
     if (m_debug) m_root->drawDebug(target);
+}
+
+void UIManager::refreshHover() {
+    if (!m_mousePos) return;
+    const sf::Event moved(sf::Event::MouseMoved{ *m_mousePos });
+    m_root->handleEvent(moved);
+}
+
+void UIManager::setBackground(const sf::Texture& texture, GImage::Fit fit, sf::Color tint) {
+    const sf::Texture* tex = &texture;
+    post([this, tex, fit, tint] {
+        if (!m_background) {                                // created once, then reused
+            m_background = &m_root->add<GImage>();
+            m_background->id(kBackgroundId)
+                .width(Size::percent(100)).height(Size::percent(100));
+        }
+        m_background->img(*tex).fit(fit).tint(tint);
+        m_root->sendToBack(m_background);                   // under every window, also under the ones created earlier
+        });
+}
+
+void UIManager::clearBackground() {
+    post([this] {
+        if (!m_background) return;
+        m_root->remove(m_background);
+        m_background = nullptr;
+        });
 }

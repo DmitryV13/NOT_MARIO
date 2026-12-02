@@ -18,6 +18,16 @@ void Root::bringToFront(Widget* w) {
     invalidate();
 }
 
+void Root::sendToBack(Widget* w) {
+    auto it = std::find_if(m_children.begin(), m_children.end(),
+        [w](const std::unique_ptr<Widget>& c) { return c.get() == w; });
+    if (it == m_children.end()) return;
+
+    // the found child becomes the first one
+    std::rotate(m_children.begin(), it, std::next(it));
+    invalidate();
+}
+
 void Root::remove(Widget* w) {
     auto it = std::find_if(m_children.begin(), m_children.end(),
         [w](const std::unique_ptr<Widget>& c) { return c.get() == w; });

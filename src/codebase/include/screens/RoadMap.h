@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "screens/enums/PAGE_STATE.h"
 #include "ui/enums/POP_UP_WINDOW_STATE.h"
 #include "ui/enums/BUTTON_STATE.h"
@@ -32,7 +32,7 @@ private:
 
 	TextureManager* t_manager;
 
-	Sprite background{ Global::dummyTexture };
+	Sprite background{ Environment::dummyTexture };
 
 	Font* font;
 	Color menuColor;

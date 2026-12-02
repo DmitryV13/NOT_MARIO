@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 #include "map/TileMap.h"
 #include "units/enemies/kusaka.h"
@@ -14,7 +14,7 @@ private:
 	TileMap* sandbox;
 
 	Texture projectile_T;
-	Sprite projectile_S{ Global::dummyTexture };
+	Sprite projectile_S{ Environment::dummyTexture };
 
 	vector<vector<Enemy*>*> enemies;
 

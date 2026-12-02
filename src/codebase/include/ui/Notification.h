@@ -1,11 +1,11 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 using namespace::sf;
 
 class Notification{
 private:
-	Text text { Global::defaultFont };
+	Text text { Environment::defaultFont };
 	bool active;
 	Vector2f position;
 	Vector2f norm_s;

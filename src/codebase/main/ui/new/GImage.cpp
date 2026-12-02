@@ -17,8 +17,10 @@ GImage& GImage::img(const sf::Texture& texture) {
 }
 
 GImage& GImage::region(sf::IntRect rect) {
+    const bool sameSize = m_region && m_region->size == rect.size;
     m_region = rect;
-    invalidate();
+    if (sameSize) layoutSprite();
+    else invalidate();
     return *this;
 }
 
@@ -39,6 +41,17 @@ GImage& GImage::scale(float factor) {
 GImage& GImage::tint(sf::Color c) {
     m_tint = c;
     if (m_sprite) m_sprite->setColor(c);
+    return *this;
+}
+
+GImage& GImage::multiframe(bool on, int frames_number) {
+    m_frames_number = frames_number;
+    m_frames = on;
+    return *this;
+}
+
+GImage& GImage::frequency(float freq) {
+    m_update_frame_frequecy = freq;
     return *this;
 }
 
@@ -88,6 +101,23 @@ sf::Vector2f GImage::measureContent(sf::Vector2f availInner) {
 void GImage::arrange(sf::FloatRect r) {
     Widget::arrange(r);
     layoutSprite();
+}
+
+void GImage::update(float dt) {
+    if (m_frames) {
+        //float diff = dt - m_last_dt;
+        m_last_dt += dt;
+        if (m_last_dt >= m_update_frame_frequecy) {
+            auto sr = sourceRect();
+            int pos_x = sr.position.x;
+            pos_x += sr.size.x;
+            if (pos_x >= m_frames_number * sr.size.x) {
+                pos_x = 0;
+            }
+            m_last_dt = 0;
+            region(sf::IntRect({ pos_x, sr.position.y }, sr.size));
+        }
+    }
 }
 
 void GImage::layoutSprite() {
@@ -141,7 +171,7 @@ void GImage::layoutSprite() {
 
     m_sprite->setTextureRect(tex);
     m_sprite->setScale(scl);
-    m_sprite->setPosition(pos);
+    m_sprite->setPosition({ std::round(pos.x), std::round(pos.y) });
     m_ready = true;
 }
 

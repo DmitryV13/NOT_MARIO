@@ -38,8 +38,12 @@ public:
     GImage& scale(float factor);                         // natural-size multiplier (Content size and Fit::None)
     GImage& tint(sf::Color c);                           // multiplies the image color; alpha = opacity
 
+    GImage& multiframe(bool on, int frames_number = 1);
+    GImage& frequency(float freq);
+
     void draw(sf::RenderTarget& t) override;
     void arrange(sf::FloatRect r) override;
+    void update(float dt) override;
 
 protected:
     sf::Vector2f measureContent(sf::Vector2f availInner) override;
@@ -55,4 +59,8 @@ private:
     float m_scale = 1.f;
     sf::Color m_tint = sf::Color::White;
     bool m_ready = false;                                // true when layoutSprite() produced something drawable
+    bool m_frames = false;
+    int m_frames_number = 0;
+    float m_last_dt = 0.f;
+    float m_update_frame_frequecy = 1.f;
 };

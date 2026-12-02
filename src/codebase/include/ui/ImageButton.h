@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "ui/Button.h"
 
 using namespace::sf;

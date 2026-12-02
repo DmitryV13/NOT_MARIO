@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "ui/BasicImage.h"
 #include "ui/ResourceInfo.h"
 #include "ui/InterfaceItem.h"
@@ -17,7 +17,7 @@ protected:
 	BasicImage* image;
 	ResourceInfo* r_info;
 	Font* font;
-	Text text { Global::defaultFont };
+	Text text { Environment::defaultFont };
 
 	int text_size;
 	float width;

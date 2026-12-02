@@ -1,15 +1,15 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "common/TextureManager.h"
 using namespace::sf;
 
 class ComposedIMG{
 private:
-	Sprite filler{ Global::dummyTexture };			 // 6*6px
-	Sprite cornerTopLeft{ Global::dummyTexture };	 // 6*6px
-	Sprite cornerTopRight{ Global::dummyTexture };	 // 6*6px
-	Sprite cornerBottomLeft{ Global::dummyTexture }; // 6*6px
-	Sprite cornerBottomRight{ Global::dummyTexture };// 6*6px
+	Sprite filler{ Environment::dummyTexture };			 // 6*6px
+	Sprite cornerTopLeft{ Environment::dummyTexture };	 // 6*6px
+	Sprite cornerTopRight{ Environment::dummyTexture };	 // 6*6px
+	Sprite cornerBottomLeft{ Environment::dummyTexture }; // 6*6px
+	Sprite cornerBottomRight{ Environment::dummyTexture };// 6*6px
 
 	int origin_size;
 	int width;

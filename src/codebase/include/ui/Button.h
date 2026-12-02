@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "ui/InterfaceItem.h"
 #include "ui/enums/INTERFACE_ITEM_TYPE.h"
 #include "ui/enums/BUTTON_STATE.h"
@@ -14,7 +14,7 @@ protected:
 	RectangleShape shape;
 
 	Font* font;
-	Text text {Global::defaultFont};
+	Text text {Environment::defaultFont};
 
 	Vector2f position;
 	Color btn_idle_color;

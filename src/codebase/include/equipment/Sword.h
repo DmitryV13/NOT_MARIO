@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "units/player/enums/PLAYER_ANIMATION_SATES.h"
 #include "equipment/Weapon.h"
 #include "units/enemies/kusaka.h"
@@ -13,7 +13,7 @@ using namespace::sf;
 class Sword : public Weapon{
 private:
 	Texture sword_T;
-	Sprite sword_S{ Global::dummyTexture };
+	Sprite sword_S{ Environment::dummyTexture };
 	
 	vector<vector<Enemy*>*> enemies;
 

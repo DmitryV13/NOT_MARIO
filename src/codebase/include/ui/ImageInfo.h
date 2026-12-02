@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "common/TextureManager.h"
 #include "game/Warehouse.h"
 #include "ui/InterfaceItem.h"
@@ -10,8 +10,8 @@ using namespace::sf;
 class ImageInfo : public InterfaceItem {
 protected:
 	RectangleShape shape;//*2
-	Text text { Global::defaultFont };
-	Sprite src_img{ Global::dummyTexture };//*2
+	Text text { Environment::defaultFont };
+	Sprite src_img{ Environment::dummyTexture };//*2
 	Vector2f position;
 public:
 	ImageInfo();

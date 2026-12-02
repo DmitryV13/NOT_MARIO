@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "common/TextureManager.h"
 #include "game/Warehouse.h"
 
@@ -8,7 +8,7 @@ using namespace::sf;
 class BasicImage{
 protected:
 	RectangleShape shape;
-	Sprite image{ Global::dummyTexture };
+	Sprite image{ Environment::dummyTexture };
 	short scale;
 	Vector2f position;
 public:

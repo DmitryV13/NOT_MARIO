@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 #include "units/player/enums/PLAYER_ANIMATION_SATES.h"
 #include "map/Map.h"
@@ -21,7 +21,7 @@ class Player{
 private:
     TileMap* sandbox;
     Texture player_T;
-    Sprite player_S{ Global::dummyTexture };
+    Sprite player_S{ Environment::dummyTexture };
 
     vector<Weapon*> weapons;
     short chosen_weapon;

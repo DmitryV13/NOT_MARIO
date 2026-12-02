@@ -4,135 +4,58 @@
 sf::Clock fpsClock;
 int fps = 0;
 
-Setting::Setting(RenderWindow* window_, double screen_w, double screen_h): window(window_) {
+Setting::Setting(RenderWindow* window_, double screen_w, double screen_h): window(window_), ui({ static_cast<float>(screen_w), static_cast<float>(screen_h) }) {
 	
-	Box& win = ui.createWindow("demo", { 800.f, 600.f });
-	win.padding(1).gap(1);
-
-	Box& header = win.add<Box>();
-	header.height(Size::px(50)).background(sf::Color::Red);
-
-	Box& body = win.add<Box>(Box::Dir::Row);
-	body.height(Size::fill(3)).gap(10);
-
-	Box& left = body.add<Box>();
-	left.width(Size::fill(1)).margin(Insets(40, 0)).align(Align::Start).justify(Justify::Center).background(sf::Color::Green);
-
-	Box& badge = left.add<Box>();
-	badge.padding(5).gap(4).background(sf::Color::White);
-
-	badge.add<Box>().width(Size::px(40)).height(Size::px(20)).background(sf::Color::Black);
-	badge.add<Box>().width(Size::px(60)).height(Size::px(20)).background(sf::Color::Black);
-
-	Box& right = body.add<Box>();
-	right.width(Size::fill(2)).background(sf::Color::Blue).gap(10);
-
-	Box& footer = win.add<Box>();
-	footer.height(Size::fill(1)).background(sf::Color::Yellow).align(Align::Center).justify(Justify::Center);
+	buildHomeScreen(ui);
 	
-	//button test
-	Texture* t =  new Texture();
-	t->loadFromFile("Textures/GUI/buttons/arrowBack.png");
-	Font* font =new  Font("Fonts/Pixel.ttf");
-	footer.add<GButton>()
-		.text("CLOSE", 20, font)
-		.img(*t)
-		.iconPosition(GButton::IconPos::Right)
-		.iconSize(Vector2f(50, 50))
-		.background(sf::Color(212, 24, 22))
-		.borderRadius(8)
-		.width(Size::px(200))
-		.border(5, sf::Color::Black)
-		.hoverTextOutline(true)
-		.onClick([this] { ui.toggleWindow("demo"); });
+	//if (auto* b_close = ui.findAs<GButton>("close")) {
+	//	b_close->onClick([this] { ui.toggleWindow("demo"); });
+	//}
+	//if (auto* b_time = ui.findAs<GLabel>("time")) {
+	//	b_time->bind([this] {
+	//			std::time_t now = std::time(nullptr);
+	//			std::tm localTime{};
+	//			localtime_s(&localTime, &now);
+	//			int seconds = localTime.tm_sec;
+	//			return "Seconds: " + std::to_string(seconds);
+	//		}, 0.1f);
+	//}
+	//if (auto* b_fps = ui.findAs<GLabel>("fps")) {
+	//	b_fps->bind([this] {return "FPS: " + std::to_string(fps); }, 0.1f);
+	//}
+
+	////////////////////////////////////////////// LOBBY
+	//ui.findAs<GButton>("back_b")->onClick([this] { state = PAGE_STATE::PAGE_CLOSED; });
+
+	//ui.findAs<GButton>("next_b")->onClick([this] { ui.findAs<Gallery>("gal")->nextImg(); });
+	//ui.findAs<GButton>("previous_b")->onClick([this] { ui.findAs<Gallery>("gal")->previousImg(); });
+	//ui.findAs<GButton>("play_b")->onClick([this] { ui.openWindow("levels"); });
+	//ui.findAs<GButton>("levels_close_b")->onClick([this] { ui.hideWindow("levels"); });
+
+	//ui.setBackground(GTextureManager::getTexture("GUI/lobby0"));
+	//////////////////////////////////////////////// HOME
 	
-	//image test
-	Texture* t1 = new Texture();
-	t1->loadFromFile("Textures/GUI/resources/redSplinter.png");
-	right.add<GImage>(*t1)
-		.scale(5)
-		.tint(Color(42, 2, 222));
+	ui.findAs<GButton>("menu1_b")->onHover([this] {
+		ui.findAs<GImage>("menu1_img")->visible(true);
+		ui.findAs<GImage>("menu2_img")->visible(false);
+		ui.findAs<GImage>("menu3_img")->visible(false);
+	});
+	ui.findAs<GButton>("menu2_b")->onHover([this] {
+		ui.findAs<GImage>("menu1_img")->visible(false);
+		ui.findAs<GImage>("menu2_img")->visible(true);
+		ui.findAs<GImage>("menu3_img")->visible(false);
+	});
+	ui.findAs<GButton>("menu3_b")->onHover([this] {
+		ui.findAs<GImage>("menu1_img")->visible(false);
+		ui.findAs<GImage>("menu2_img")->visible(false);
+		ui.findAs<GImage>("menu3_img")->visible(true);
+	});
 
-
-	//text field
-	right.add<GTextField>()
-		.font(*font)
-		.multiline(true).rows(6)
-		.readOnly(true)
-		.background(Color::Transparent)
-		.width(Size::px(260))
-		.border(2, sf::Color(120, 120, 120))
-		.focusBorderColor(sf::Color(255, 17, 0))
-		.text("Hello sef sefg s segfsg argreag argrgr  arega gara kjrbvquerk weorvb oqiwervbeoi qreoivub qv qeoriubvoiue werioubvr reg");
-
-	right.add<GTextField>()
-		.font(*font)
-		.inputMode(GTextField::InputMode::Decimal)
-		//.multiline(true).rows(6)
-		.width(Size::px(260))
-		.border(2, sf::Color(120, 120, 120))
-		.focusBorderColor(sf::Color(255, 17, 0))
-		.text("Hello ");
-
-	right.add<GSeparator>()
-		.thickness(4)
-		.orientation(GSeparator::Orientation::Vertical)
-		//.color(sf::Color(90, 90, 90))
-		.length(40);
-		//.borderRadius(2);
-
-	right.add<GTextField>()
-		.font(*font)
-		.maskChar('0')
-		.inputMode(GTextField::InputMode::Digits)
-		//.multiline(true).rows(6)
-		.width(Size::px(260))
-		.border(2, sf::Color(120, 120, 120))
-		.focusBorderColor(sf::Color(255, 17, 0))
-		.text("Hello ");
-
-	//checkbox
-	right.add<GCheckBox>()
-		//.text("Запомнить меня")
-		.text("hello", 20, font)
-		.labelSide(GCheckBox::LabelSide::Right)
-		.checkedColor(sf::Color(40, 160, 80))
-		.checked(true);
-
-	left.add<GLabel>()
-		.font(*font)
-		.bind([this] { 
-			std::time_t now = std::time(nullptr);
-			std::tm localTime{};
-			localtime_s(&localTime, &now);
-			int seconds = localTime.tm_sec;
-			return "Seconds: " + std::to_string(seconds); }, 0.1f)
-		.text("Hello");
-
-	left.add<GLabel>()
-		.font(*font)
-		.bind([this] {return "FPS: " + std::to_string(fps); }, 0.1f)
-		.text("Hello");
-
-	//right.add<GCheckBox>()
-	//	.text("Запомнить меня", 20, font)
-	//	.labelSide(GCheckBox::LabelSide::Right)
-	//	.checked(true)
-	//	.readOnly(true);
-
-
-	//slider
-	right.add<GSlider>()
-		//.orientation(GSlider::Orientation::Vertical)
-		.thumbSize(70)
-		.width(Size::px(150));
-
-
-	//label
-	left.add<GLabel>()
-		.multiline(true).rows(6)
-		.font(*font)
-		.text("Hello sef sefg s segfsg argreag argrgr  arega gara kjrbvquerk weorvb oqiwervbeoi qreoivub qv qeoriubvoiue werioubvr reg");
+	//ui.findAs<GButton>("menu1_b")->onClick([this] {
+	//	});
+	//ui.findAs<GButton>("menu2_b")->onClick([this] {
+	//	});
+	ui.findAs<GButton>("menu3_b")->onClick([this] { window->close(); });
 
 	ui.openWindow("demo");
 }

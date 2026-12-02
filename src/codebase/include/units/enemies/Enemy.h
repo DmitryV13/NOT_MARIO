@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 #include "map/Map.h"
 #include "map/TileMap.h"
@@ -54,7 +54,7 @@ protected:
 	GeneralInfo* player_info;
 
 	Texture Enemy_T;
-	Sprite Enemy_S{ Global::dummyTexture };
+	Sprite Enemy_S{ Environment::dummyTexture };
 	FloatRect observation_area;
 	FloatRect anim_area;
 	IntRect current_frame;

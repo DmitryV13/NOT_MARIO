@@ -2,8 +2,8 @@
 
 using namespace sf;
 
+#include "ui/new/GImage.h"
 #include "ui/new/WidgetT.h"
-
 
 // Button whose "type" is defined by its content:
 //   nothing set          -> just a colored rectangle
@@ -11,59 +11,72 @@ using namespace sf;
 //   img(...)             -> icon button
 //   text(...) + img(...) -> icon + text, placement set by iconPosition(...)
 //
-// Resources (font, texture) are тще owned by the button: they must outlive it.
+// Resources (font, texture) are NOT owned by the button: they must outlive it.
 class GButton : public WidgetT<GButton> {
 public:
-    enum class IconPos { Left, Right, Top, Bottom };
+    enum class IconPos { Left, Right, Top, Bottom };    // where the icon is relative to the text
 
     GButton();
 
     const char* kind() const override { return "GButton"; }
 
+    // ---------- resources ----------
     // Call once at startup so text() doesn't need a font every time.
     static void setDefaultFont(const sf::Font& font);
 
+    // ---------- content ----------
     // font == nullptr -> the default font is used
     GButton& text(const std::string& str, unsigned size = 20, const sf::Font* font = nullptr);
     GButton& textColor(sf::Color c);
-    GButton& img(const sf::Texture& texture);
-    GButton& iconSize(sf::Vector2f size);
+    GButton& img(const sf::Texture& texture);            // by const reference! (see .cpp)
+    GButton& iconSize(sf::Vector2f size);                // {0, 0} = natural texture size
     GButton& iconPosition(IconPos pos);
-    // space between icon and text
-    GButton& gap(float g);
+    // The icon is a GImage CHILD of the button (nullptr until img() is called). Use it for everything
+    // GImage can do: region() (atlas), animation, fit(), tint(), scale() ...
+    GImage* icon() const { return m_icon; }
+    GButton& gap(float g);                               // space between icon and text
 
-    GButton& background(sf::Color c);
+    // ---------- look ----------
+    GButton& background(sf::Color c);                    // hover / pressed colors are derived from it
     GButton& colors(sf::Color normal, sf::Color hover, sf::Color pressed);
     GButton& borderRadius(float r);
-    GButton& border(float thickness, sf::Color color = sf::Color::Black);
-    GButton& hoverTextOutline(bool enabled, float thickness = 1.f, sf::Color color = sf::Color::Black);
 
+    // Border around the button. Drawn INSIDE the button rectangle, so the button size doesn't change.
+    // thickness <= 0 disables the border (default: disabled).
+    GButton& border(float thickness, sf::Color color = sf::Color::Black);
+
+    // Outline around the text while the mouse is over the button.
+    // enabled == false turns it off (default: disabled).
+    GButton& hoverTextOutline(bool enabled, float thickness = 1.f,
+        sf::Color color = sf::Color::Black);
+
+    // ---------- behaviour ----------
     GButton& onClick(std::function<void()> cb);
+    GButton& onHover(std::function<void()> cb);
 
     bool handleEvent(const sf::Event& e) override;
     void draw(sf::RenderTarget& t) override;
-    void arrange(sf::FloatRect r) override;
+    void arrange(sf::FloatRect r) override;              // no child widgets, so we override arrange itself
 
 protected:
     sf::Vector2f measureContent(sf::Vector2f avail) override;
 
 private:
+    sf::FloatRect textInk() const;                       // the box the glyphs really occupy (local text coordinates)
     sf::Vector2f textExtent() const;
     sf::Vector2f iconExtent() const;
-    // icon + gap + text, as one group
-    sf::Vector2f contentSize() const;
-    void applyIconScale();
-    // positions icon and text inside m_rect
-    void layoutContent();
-    // rounded rectangle for the background
-    void rebuildShape();
-    void updateTextOutline();
+    sf::Vector2f contentSize() const;                    // icon + gap + text, as one group
+    void applyIconSize();                                // maps iconSize() to the size rules of the icon
+    void layoutContent();                                // positions icon and text inside m_rect
+    void rebuildShape();                                 // rounded rectangle + border
+    void updateTextOutline();                            // applies the hover outline to the text
     sf::Color currentColor() const;
 
     static inline const sf::Font* s_defaultFont = nullptr;
 
+    // sf::Text has no default constructor in SFML 3, so it is created only when the text is actually set.
     std::optional<sf::Text> m_text;
-    std::optional<sf::Sprite> m_icon;
+    GImage* m_icon = nullptr;                            // a child widget (owned by the tree); nullptr = no icon
 
     sf::Vector2f m_iconSize{ 0.f, 0.f };
     IconPos m_iconPlacement = IconPos::Left;
@@ -76,14 +89,15 @@ private:
     float m_radius = 0.f;
     sf::ConvexShape m_shape;
 
-    float m_borderThickness = 0.f;
+    float m_borderThickness = 0.f;                       // 0 = no border
     sf::Color m_borderColor = sf::Color::Black;
 
-    bool m_hoverOutline = false;
+    bool m_hoverOutline = false;                         // false = option disabled
     float m_hoverOutlineThickness = 1.f;
     sf::Color m_hoverOutlineColor = sf::Color::Black;
 
     bool m_hover = false;
     bool m_down = false;
     std::function<void()> m_onClick;
+    std::function<void()> m_onHover;
 };

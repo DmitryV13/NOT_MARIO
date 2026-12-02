@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 #include "ui/InterfaceItem.h"
 #include "common/TextureManager.h"
 #include "game/Warehouse.h"
@@ -9,7 +9,7 @@ using namespace sf;
 
 class ScaleParameterBar : public InterfaceItem{
 private:
-	Sprite scale_bar{ Global::dummyTexture };
+	Sprite scale_bar{ Environment::dummyTexture };
 	float* resource;
 	float max_value;
 

@@ -16,6 +16,7 @@ public:
     // Structural changes to the root. Call only between tree traversals (via UIManager::post).
     // Bring a layer to the front.
     void bringToFront(Widget* w);
+    void sendToBack(Widget* w);     // make the layer the lowest one (drawn first, under everything)
     // Remove a layer along with its entire subtree.
     void remove(Widget* w);
 

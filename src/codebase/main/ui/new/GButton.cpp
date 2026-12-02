@@ -1,15 +1,17 @@
 #include "stdafx.h"
 #include "ui/new/GButton.h"
 
+namespace {
 
-// Lightens (d > 0) or darkens (d < 0) a color, keeping alpha.
-sf::Color shift(sf::Color c, int d) {
-    auto f = [d](std::uint8_t v) {
-        return static_cast<std::uint8_t>(std::clamp(static_cast<int>(v) + d, 0, 255));
-    };
-    return sf::Color(f(c.r), f(c.g), f(c.b), c.a);
-}
+    // Lightens (d > 0) or darkens (d < 0) a color, keeping alpha.
+    sf::Color shift(sf::Color c, int d) {
+        auto f = [d](std::uint8_t v) {
+            return static_cast<std::uint8_t>(std::clamp(static_cast<int>(v) + d, 0, 255));
+            };
+        return sf::Color(f(c.r), f(c.g), f(c.b), c.a);
+    }
 
+} // namespace
 
 GButton::GButton() {
     m_padding = Insets(14.f, 8.f);
@@ -20,6 +22,9 @@ void GButton::setDefaultFont(const sf::Font& font) {
     s_defaultFont = &font;
 }
 
+// ---------------------------------------------------------------------
+// content
+// ---------------------------------------------------------------------
 GButton& GButton::text(const std::string& str, unsigned size, const sf::Font* font) {
     const sf::Font* f = font ? font : s_defaultFont;
     if (!f) {
@@ -36,9 +41,9 @@ GButton& GButton::text(const std::string& str, unsigned size, const sf::Font* fo
         m_text.emplace(*f, str, size);
     }
     m_text->setFillColor(m_textColor);
+    updateTextOutline();                                // a new/changed text must respect the option
 
-    // text size changes the button size
-    invalidate();
+    invalidate();                                       // text size changes the button size
     return *this;
 }
 
@@ -48,18 +53,24 @@ GButton& GButton::textColor(sf::Color c) {
     return *this;
 }
 
+// The icon is a GImage CHILD of the button: it has a parent (so its changes reach the root layout),
+// it is animated by the normal update() recursion, and it supports everything GImage does.
+// The texture is NOT copied: it must outlive the button.
 GButton& GButton::img(const sf::Texture& texture) {
-    if (m_icon) m_icon->setTexture(texture, true);
-    else m_icon.emplace(texture);
-
-    applyIconScale();
+    if (m_icon) {
+        m_icon->img(texture);
+    }
+    else {
+        m_icon = &add<GImage>(texture);
+        applyIconSize();
+    }
     invalidate();
     return *this;
 }
 
 GButton& GButton::iconSize(sf::Vector2f size) {
     m_iconSize = size;
-    applyIconScale();
+    applyIconSize();
     invalidate();
     return *this;
 }
@@ -74,6 +85,9 @@ GButton& GButton::gap(float g) {
     return *this;
 }
 
+// ---------------------------------------------------------------------
+// look (none of this affects layout, so no invalidate)
+// ---------------------------------------------------------------------
 GButton& GButton::background(sf::Color c) {
     m_bg = c;
     m_hoverBg = shift(c, 25);
@@ -129,33 +143,40 @@ GButton& GButton::onClick(std::function<void()> cb) {
     return *this;
 }
 
+GButton& GButton::onHover(std::function<void()> cb) {
+    m_onHover = std::move(cb);
+    return *this;
+}
+
+// ---------------------------------------------------------------------
 // events: press inside + release inside = click
+// ---------------------------------------------------------------------
 bool GButton::handleEvent(const sf::Event& e) {
     if (!m_visible) return false;
 
-    // mouse movement is not consumed
     if (const auto* mv = e.getIf<sf::Event::MouseMoved>()) {
+        if (m_down && !sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+            m_down = false;                                 // the release was lost (e.g. the window was hidden while pressed)
         const bool nowHover = m_rect.contains(sf::Vector2f(mv->position));
-        if (nowHover != m_hover) {
+        if (nowHover != m_hover) {                      // react only when the state changes
             m_hover = nowHover;
             updateTextOutline();
+            if (m_hover && m_onHover) m_onHover();
         }
-        return false;
+        return false;                                   // mouse movement is not consumed
     }
 
     if (const auto* pr = e.getIf<sf::Event::MouseButtonPressed>()) {
         if (pr->button == sf::Mouse::Button::Left && m_rect.contains(sf::Vector2f(pr->position))) {
             m_down = true;
-            // consumed: the game must not see this click
-            return true;
+            return true;                                // consumed: the game must not see this click
         }
         return false;
     }
 
     if (const auto* rl = e.getIf<sf::Event::MouseButtonReleased>()) {
         if (rl->button == sf::Mouse::Button::Left && m_down) {
-            // reset the state before calling the callback
-            m_down = false;
+            m_down = false;                             // reset the state BEFORE calling the callback
             if (m_rect.contains(sf::Vector2f(rl->position)) && m_onClick)
                 m_onClick();
             return true;
@@ -164,6 +185,9 @@ bool GButton::handleEvent(const sf::Event& e) {
     return false;
 }
 
+// ---------------------------------------------------------------------
+// drawing
+// ---------------------------------------------------------------------
 sf::Color GButton::currentColor() const {
     if (m_down) return m_pressedBg;
     if (m_hover) return m_hoverBg;
@@ -174,35 +198,54 @@ void GButton::draw(sf::RenderTarget& t) {
     if (!m_visible) return;
 
     m_shape.setFillColor(currentColor());
-    t.draw(m_shape);
+    t.draw(m_shape);                                    // fill + border (if enabled)
 
-    if (m_icon) t.draw(*m_icon);
+    Widget::draw(t);                                    // the children: the icon (a GImage)
     if (m_text) t.draw(*m_text);
 }
 
+// ---------------------------------------------------------------------
+// layout
+// ---------------------------------------------------------------------
+// The "ink box": the rectangle the glyphs really occupy, in the local coordinates of the text.
+// Its position is NOT zero: the left bearing of the first glyph and the empty space above the
+// glyphs (the text origin is the top of the line, not the top of the letters) are inside it.
+// Centering anything by the text origin instead of the ink box makes the text look shifted,
+// and the bigger the font, the bigger the shift.
+sf::FloatRect GButton::textInk() const {
+    if (!m_text) return {};
+    sf::FloatRect b = m_text->getLocalBounds();
+
+    // SFML adds the outline to the text bounds. Remove it, otherwise the text would change its place
+    // and the button its size depending on whether the mouse is over it at layout time.
+    const float pad = std::ceil(std::abs(m_text->getOutlineThickness()));
+    b.position += sf::Vector2f(pad, pad);
+    b.size -= sf::Vector2f(2.f * pad, 2.f * pad);
+    return b;
+}
+
+// Size of the text slot used by the layout: the real width of the glyphs, and the line height of the font
+// (so buttons with "TAKE" and "gy" have the same height).
 sf::Vector2f GButton::textExtent() const {
     if (!m_text) return { 0.f, 0.f };
-    auto b = m_text->getLocalBounds();
-    // height = line height of the font, so buttons with "TAKE" and "gy" have the same height
-    float h = m_text->getFont().getLineSpacing(m_text->getCharacterSize());
-    return { b.position.x + b.size.x, h };
+    const float h = m_text->getFont().getLineSpacing(m_text->getCharacterSize());
+    return { textInk().size.x, h };
 }
 
+// Size of the icon slot used by the layout: what the GImage asked for in its measure pass.
 sf::Vector2f GButton::iconExtent() const {
     if (!m_icon) return { 0.f, 0.f };
-    return m_icon->getGlobalBounds().size;
+    return m_icon->desired();
 }
 
-void GButton::applyIconScale() {
+// iconSize({w, h}): the icon is exactly w x h (the image fits into it, see GImage::Fit).
+// iconSize({0, 0}):  the icon has the natural size of the image.
+void GButton::applyIconSize() {
     if (!m_icon) return;
-    sf::Vector2u ts = m_icon->getTexture().getSize();
-    if (ts.x == 0 || ts.y == 0) return;
-
     if (m_iconSize.x > 0.f && m_iconSize.y > 0.f)
-        m_icon->setScale({ m_iconSize.x / static_cast<float>(ts.x),
-                           m_iconSize.y / static_cast<float>(ts.y) });
+        m_icon->width(Size::px(m_iconSize.x)).height(Size::px(m_iconSize.y));
     else
-        m_icon->setScale({ 1.f, 1.f });
+        m_icon->width(Size::content()).height(Size::content());
 }
 
 sf::Vector2f GButton::contentSize() const {
@@ -214,16 +257,17 @@ sf::Vector2f GButton::contentSize() const {
         return horizontal ? sf::Vector2f{ is.x + m_gap + ts.x, std::max(is.y, ts.y) }
         : sf::Vector2f{ std::max(is.x, ts.x), is.y + m_gap + ts.y };
     }
-    // one of them, or {0, 0} for an empty button
-    return m_icon ? is : ts;
+    return m_icon ? is : ts;                            // one of them, or {0, 0} for an empty button
 }
 
-sf::Vector2f GButton::measureContent(sf::Vector2f /*avail*/) {
+// measure: "how much space do I need?" = content group + padding (padding is added by Widget::measure)
+sf::Vector2f GButton::measureContent(sf::Vector2f avail) {
+    if (m_icon) m_icon->measure(avail);                 // fills the desired size of the icon, used below
     return contentSize();
 }
 
 void GButton::arrange(sf::FloatRect r) {
-    Widget::arrange(r);
+    Widget::arrange(r);                                 // stores m_rect
     layoutContent();
     rebuildShape();
 }
@@ -234,6 +278,13 @@ void GButton::layoutContent() {
 
     const sf::Vector2f is = iconExtent();
     const sf::Vector2f ts = textExtent();
+
+    // Text origin for a slot of size `ts` whose top-left corner is `slot`: the ink box is centered
+    // inside the slot, so the visible letters are centered, not the invisible line box.
+    const sf::FloatRect ink = textInk();
+    auto textPosFor = [&](sf::Vector2f slot) {
+        return slot + (ts - ink.size) / 2.f - ink.position;
+        };
     const sf::Vector2f total = contentSize();
 
     const sf::Vector2f innerPos{ m_rect.position.x + m_padding.l, m_rect.position.y + m_padding.t };
@@ -258,14 +309,14 @@ void GButton::layoutContent() {
             secondPos = { origin.x + (total.x - secondSize.x) / 2.f,  origin.y + firstSize.y + m_gap };
         }
 
-        m_icon->setPosition(iconFirst ? firstPos : secondPos);
-        m_text->setPosition(iconFirst ? secondPos : firstPos);
+        m_icon->arrange(sf::FloatRect(iconFirst ? firstPos : secondPos, is));
+        m_text->setPosition(textPosFor(iconFirst ? secondPos : firstPos));
     }
     else if (m_icon) {
-        m_icon->setPosition(origin);
+        m_icon->arrange(sf::FloatRect(origin, is));
     }
     else {
-        m_text->setPosition(origin);
+        m_text->setPosition(textPosFor(origin));
     }
 }
 
