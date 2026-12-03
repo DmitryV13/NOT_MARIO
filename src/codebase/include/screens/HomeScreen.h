@@ -2,34 +2,20 @@
 
 using namespace sf;
 
-#include "common/Environment.h"
-#include "screens/RoadMap.h"
+#include "screens/LobbyScreen.h"
 #include "screens/Setting.h"
+#include "screens/Screen.h"
 #include "ui/new/UIPageBuilder.h"
 
-class HomeScreen {
+class HomeScreen : public Screen {
 private:
-	double screen_width;
-	double screen_height;
-	short state;
-
 	TextureManager* t_manager;
-	RoadMap* road_map_screen;
+	LobbyScreen* road_map_screen;
 	Setting* setting_screen;
 
-	View view;
-	RenderWindow& window;
-	UIManager ui;
-	sf::Clock clock;
+	void addUICallbacks() override;
 
-	void addUICallbacks();
+	bool onEventFirst(const sf::Event& event) override;
 public:
-	HomeScreen(RenderWindow& window, double screen_w, double screen_h);
-	HomeScreen();
-
-	void update();
-	void render();
-	void handleEvents();
-
-	void open();
+	HomeScreen(RenderWindow& w);
 };

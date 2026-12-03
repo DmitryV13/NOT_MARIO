@@ -4,7 +4,7 @@
 sf::Clock fpsClock;
 int fps = 0;
 
-Setting::Setting(RenderWindow* window_, double screen_w, double screen_h): window(window_), ui({ static_cast<float>(screen_w), static_cast<float>(screen_h) }) {
+Setting::Setting(RenderWindow& window_): window(window_), ui({ static_cast<float>(Environment::getScreenWidth()), static_cast<float>(Environment::getScreenHeight()) }) {
 	
 	buildHomeScreen(ui);
 	
@@ -55,7 +55,7 @@ Setting::Setting(RenderWindow* window_, double screen_w, double screen_h): windo
 	//	});
 	//ui.findAs<GButton>("menu2_b")->onClick([this] {
 	//	});
-	ui.findAs<GButton>("menu3_b")->onClick([this] { window->close(); });
+	ui.findAs<GButton>("menu3_b")->onClick([this] { window.close(); });
 
 	ui.openWindow("demo");
 }
@@ -67,30 +67,30 @@ void Setting::update() {
 
 void Setting::render() {
 	//window->setFramerateLimit(0);
-	window->clear();
-	ui.draw(*window);
-	window->display();
+	window.clear();
+	ui.draw(window);
+	window.display();
 
 
-	window->clear();
+	window.clear();
 
 	//window->setView(gameView);          // камера игры
 	// ваш код: рисование мира
 
 	//window->setView(uiView);            // UI рисуется в пикселях экрана, камера его не двигает
-	ui.draw(*window);
+	ui.draw(window);
 
-	window->display();
+	window.display();
 }
 
 void Setting::handleEvents() {
-	while (const std::optional event = window->pollEvent()) {
+	while (const std::optional event = window.pollEvent()) {
 		// for debugging - ui tree
 		//std::cout << ui.size().x << "x" << ui.size().y << "  window: "
 		//	<< window->getSize().x << "x" << window->getSize().y << "\n";
 		//ui.root().dump(std::cout);
 		if (event->is<sf::Event::Closed>()) {
-			window->close();
+			window.close();
 			state = PAGE_STATE::PAGE_CLOSED;
 			return;
 		}
@@ -106,7 +106,7 @@ void Setting::handleEvents() {
 			}
 		}
 		if (const auto* rs = event->getIf<sf::Event::Resized>()) {
-			window->setView(sf::View(sf::FloatRect({ 0.f, 0.f }, sf::Vector2f(rs->size))));
+			window.setView(sf::View(sf::FloatRect({ 0.f, 0.f }, sf::Vector2f(rs->size))));
 			ui.resize(static_cast<float>(rs->size.x), static_cast<float>(rs->size.y));
 		}
 

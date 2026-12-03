@@ -1,18 +1,19 @@
 #include "stdafx.h"
 #include "game/Level.h"
 
-	Level::Level(RenderWindow* window_, double screenWidth_, double screenHeight_, short level, Color menuColor,
-	             TextureManager* t_manager_, Warehouse* warehouse_, short regime_)
+	Level::Level(RenderWindow* window_, short level, short regime_)
 		: window(window_)
-		, t_manager(t_manager_)
-		, warehouse(warehouse_)
-		, screenWidth(screenWidth_)
-		, screenHeight(screenHeight_)
-		, myView(sandbox, screenWidth_, screenHeight_)
+		, screenWidth(Environment::getScreenWidth())
+		, screenHeight(Environment::getScreenHeight())
+		, myView(sandbox, Environment::getScreenWidth(), Environment::getScreenHeight())
 		, sandbox(level)
 		, game_state(GAME_STATE::FINISHED)
 		, regime(regime_)
 		, object_available(false){
+
+		warehouse = new Warehouse();
+		t_manager = new TextureManager();
+
 		//-1-random generation, 2-set positions
 		Font* font = nullptr;
 		try {
@@ -47,13 +48,13 @@
 		delete tmp;
 	
 		pm->createElementLine();
-		pm->addButton(40, font, "CONTINUE", menuColor, 0, 0);
+		pm->addButton(40, font, "CONTINUE", Environment::getDefaultColor(), 0, 0);
 	
 		pm->createElementLine();
-		pm->addButton(40, font, "SETTINGS", menuColor, 1, 1);
+		pm->addButton(40, font, "SETTINGS", Environment::getDefaultColor(), 1, 1);
 	
 		pm->createElementLine();
-		pm->addButton(40, font, "BACK TO LOBBY", menuColor, 2, 2);
+		pm->addButton(40, font, "BACK TO LOBBY", Environment::getDefaultColor(), 2, 2);
 	
 		pm->setAlignment("center auto", "center 50");
 		pause_menu->addCallback(pm->getButtonState(0), (short)BUTTON_STATE::BTN_ACTIVE, 0, &Level::continueGame, this);

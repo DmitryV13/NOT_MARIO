@@ -128,6 +128,8 @@ void buildTestScreen(UIManager& ui) {
 }
 
 void buildLobbyScreen(UIManager& ui) {
+	ui.setBackground(GTextureManager::getTexture("GUI/lobby0"));
+
 	Box& w_inventory = ui.createWindow("inventory", { 800.f, 600.f });
 	w_inventory.padding(1)
 		.gap(10);
@@ -308,7 +310,7 @@ void buildLobbyScreen(UIManager& ui) {
 
 	static_container.add<GButton>()
 		.text("1", 40, &FontManager::getFont("Pixel"))
-		.id("slevel1_b")
+		.id("static_level_button1")
 		.background(Color(43, 43, 120))
 		.borderRadius(4)
 		.width(Size::px(80))
@@ -319,7 +321,7 @@ void buildLobbyScreen(UIManager& ui) {
 
 	static_container.add<GButton>()
 		.text("2", 40, &FontManager::getFont("Pixel"))
-		.id("slevel2_b")
+		.id("static_level_button2")
 		.background(Color(43, 43, 120))
 		.borderRadius(4)
 		.width(Size::px(80))
@@ -338,7 +340,7 @@ void buildLobbyScreen(UIManager& ui) {
 
 	inf_container.add<GButton>()
 		.text("1", 40, &FontManager::getFont("Pixel"))
-		.id("dlevel1_b")
+		.id("infinite_level_button1")
 		.background(Color(43, 43, 120))
 		.borderRadius(4)
 		.width(Size::px(80))
@@ -349,7 +351,7 @@ void buildLobbyScreen(UIManager& ui) {
 
 	inf_container.add<GButton>()
 		.text("2", 40, &FontManager::getFont("Pixel"))
-		.id("dlevel2_b")
+		.id("infinite_level_button2")
 		.background(Color(43, 43, 120))
 		.borderRadius(4)
 		.width(Size::px(80))
@@ -360,7 +362,7 @@ void buildLobbyScreen(UIManager& ui) {
 
 	inf_container.add<GButton>()
 		.text("3", 40, &FontManager::getFont("Pixel"))
-		.id("dlevel1_b")
+		.id("infinite_level_button3")
 		.background(Color(43, 43, 120))
 		.borderRadius(4)
 		.width(Size::px(80))

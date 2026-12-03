@@ -18,13 +18,13 @@ using namespace sf;
 
 class Setting : public MainMenuOption {
 public:
-	RenderWindow* window;
+	RenderWindow& window;
 	short state;
 	UIManager ui;
 	sf::Clock clock;
 	Texture menuTexture;
 
-	Setting(RenderWindow* window_, double screen_w, double screen_h);
+	Setting(RenderWindow& window_);
 	void update();
 	void render();
 	void handleEvents();

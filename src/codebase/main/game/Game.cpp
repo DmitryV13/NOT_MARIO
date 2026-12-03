@@ -34,7 +34,7 @@
 	}
 
 	void Game::initRootScreen() {
-		home = new HomeScreen(window, Environment::getScreenWidth(), Environment::getScreenHeight());
+		home = new HomeScreen(window);
 	}
 
 	void Game::start(){

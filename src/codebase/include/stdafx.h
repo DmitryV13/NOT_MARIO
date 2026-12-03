@@ -32,3 +32,6 @@ using std::stack;
 #include <SFML/Window.hpp>
 
 #include "common/CRect.h"
+#include "common/Environment.h"
+#include "common/GTextureManager.h"
+#include "common/FontManager.h"
