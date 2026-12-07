@@ -89,6 +89,11 @@ void UIManager::toggleWindow(const std::string& name) {
     else openWindow(name);
 }
 
+void UIManager::closeAll() {
+    const auto open = m_open;
+    for (const auto& name : open) hideWindow(name);
+}
+
 void UIManager::closeTop() {
     syncOpenWindows();
     if (!m_open.empty()) hideWindow(m_open.back());

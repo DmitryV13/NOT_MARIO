@@ -50,6 +50,7 @@ public:
     void openWindow(const std::string& name);
     void hideWindow(const std::string& name);
     void toggleWindow(const std::string& name);
+    void closeAll();
     // Close the topmost open window.
     void closeTop();
     bool anyOpen();

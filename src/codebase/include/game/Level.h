@@ -78,26 +78,20 @@ public:
 
 	//const sf::RenderWindow& getWindow() const;
 	void update();
-	void updateEvents();
+	bool handleEvent(const sf::Event& event);
 	void updatePlayer();
 	void updateView();
-	void updateCursor();
 
 	void update_Enemy();
-	void updateGameMenu();
-	void updateGameState();
 	void updateMap();
 	//void updateLifeBar();
 	void updateObjectsCollision();
 
-	void renderGameMenu();
 	void renderPLayer();
 	void renderMap();
-	void renderCursor();
 	void render();
 
 	void renderEnemy();
-	void renderLifeBar();
 
 	void start();
 	void initWeapons();

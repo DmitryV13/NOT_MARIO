@@ -23,38 +23,53 @@ void LobbyScreen::addUICallbacks() {
 		//level = new Level(&window, 4, 1);
 		//level->start();
 		//delete level;
-		Environment::setLevel(4);
-		Environment::setRegime(1);
+		GameLevelFactory::setLevel(4);
+		GameLevelFactory::setRegime(1);
+		game_screen->createGameLevel();
 		game_screen->open();
 		});
 
 	ui.findAs<GButton>("static_level_button2")->onClick([this] {
-		Environment::setLevel(5);
-		Environment::setRegime(1);
-		Level* level;
-		level = new Level(&window, 5, 1);
-		level->start();
-		delete level;
+		GameLevelFactory::setLevel(5);
+		GameLevelFactory::setRegime(1);
+		//Level* level;
+		//level = new Level(&window, 5, 1);
+		//level->start();
+		//delete level;
+		game_screen->createGameLevel();
+		game_screen->open();
 		});
 
 	ui.findAs<GButton>("infinite_level_button1")->onClick([this] {
-		Level* level;
-		level = new Level(&window, 1, -1);
-		level->start();
-		delete level;
+		//Level* level;
+		//level = new Level(&window, 1, -1);
+		//level->start();
+		//delete level;
+		GameLevelFactory::setLevel(1);
+		GameLevelFactory::setRegime(-1);
+		game_screen->createGameLevel();
+		game_screen->open();
 		});
 
 	ui.findAs<GButton>("infinite_level_button2")->onClick([this] {
-		Level* level;
-		level = new Level(&window, 2, -1);
-		level->start();
-		delete level;
+		//Level* level;
+		//level = new Level(&window, 2, -1);
+		//level->start();
+		//delete level;
+		GameLevelFactory::setLevel(2);
+		GameLevelFactory::setRegime(-1);
+		game_screen->createGameLevel();
+		game_screen->open();
 		});
 
 	ui.findAs<GButton>("infinite_level_button3")->onClick([this] {
-		Level* level;
-		level = new Level(&window, 3, -1);
-		level->start();
-		delete level;
+		//Level* level;
+		//level = new Level(&window, 3, -1);
+		//level->start();
+		//delete level;
+		GameLevelFactory::setLevel(3);
+		GameLevelFactory::setRegime(-1);
+		game_screen->createGameLevel();
+		game_screen->open();
 		});
 }

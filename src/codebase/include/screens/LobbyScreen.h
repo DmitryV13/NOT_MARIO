@@ -6,6 +6,7 @@ using namespace sf;
 #include "ui/new/UIPageBuilder.h"
 #include "game/Level.h"
 #include "screens/GameScreen.h"
+#include "game/GameLevelFactory.h"
 
 class LobbyScreen : public Screen{
 protected:

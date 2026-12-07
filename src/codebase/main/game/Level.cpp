@@ -20,59 +20,59 @@
 		//-1-random generation, 2-set positions
 		Font* font = &FontManager::getFont("Pixel");
 	
-		chest_items = new PopUpWindow(screenWidth, screenHeight, 600, 500, window);
+		//chest_items = new PopUpWindow(screenWidth, screenHeight, 600, 500, window);
 		
 		///////////////////////////////////////////////////////////////
 		///////////////////////////////////////////////////////////////
 	
-		chest_items->addLabel(screenWidth, screenHeight, "Chest", font, 40, 10);
-		chest_items->addBackground(sandbox.getMapWidth(), sandbox.getMapHeight(), Color(59, 66, 73, 87));
-		chest_items->createGroupLine();
+		//chest_items->addLabel(screenWidth, screenHeight, "Chest", font, 40, 10);
+		//chest_items->addBackground(sandbox.getMapWidth(), sandbox.getMapHeight(), Color(59, 66, 73, 87));
+		//chest_items->createGroupLine();
 	
-		CRect<float>* tmp = chest_items->calculatePFNG(100, 100, 0);
-		Group* ci = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
-		delete tmp;
-		chest_items->addGroup(ci, 0);
+		//CRect<float>* tmp = chest_items->calculatePFNG(100, 100, 0);
+		//Group* ci = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
+		//delete tmp;
+		//chest_items->addGroup(ci, 0);
 	
-		ci->createElementLine();
-		tmp = ci->calculatePFNII(100, 70, 0);
-		Group* ci_f0_top = new Form(tmp->first, tmp->second, tmp->third, tmp->fourth);
-		form = (Form*)ci_f0_top;
-		delete tmp;
-		ci->addIElement((InterfaceItem*)ci_f0_top, 0);
+		//ci->createElementLine();
+		//tmp = ci->calculatePFNII(100, 70, 0);
+		//Group* ci_f0_top = new Form(tmp->first, tmp->second, tmp->third, tmp->fourth);
+		//form = (Form*)ci_f0_top;
+		//delete tmp;
+		//ci->addIElement((InterfaceItem*)ci_f0_top, 0);
 	
-		for (int in = 0; in < 2; in++) {
-			ci_f0_top->createElementLine();
-			for (int jn = 0; jn < 4; jn++) {
-				tmp = ci_f0_top->calculatePFNII(22, 45, in);
-				CheckboxItem* temp = new CheckboxItem(tmp->first, tmp->second, tmp->third, tmp->fourth, 15, font);
-				temp->setBColor(Color(118, 118, 118, 255));
-				delete tmp;
-				ci_f0_top->addIElement((InterfaceItem*)temp, in);
-			}
-		}
+		//for (int in = 0; in < 2; in++) {
+		//	ci_f0_top->createElementLine();
+		//	for (int jn = 0; jn < 4; jn++) {
+		//		tmp = ci_f0_top->calculatePFNII(22, 45, in);
+		//		CheckboxItem* temp = new CheckboxItem(tmp->first, tmp->second, tmp->third, tmp->fourth, 15, font);
+		//		temp->setBColor(Color(118, 118, 118, 255));
+		//		delete tmp;
+		//		ci_f0_top->addIElement((InterfaceItem*)temp, in);
+		//	}
+		//}
 	
-		ci_f0_top->setAlignment("space around", "space around");
+		//ci_f0_top->setAlignment("space around", "space around");
 	
-		ci->createElementLine();
-		tmp = ci->calculatePFNII(100, 20, 0);
-		Group* ci_g1_bottom = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
-		delete tmp;
-		ci->addIElement((InterfaceItem*)ci_g1_bottom, 1);
+		//ci->createElementLine();
+		//tmp = ci->calculatePFNII(100, 20, 0);
+		//Group* ci_g1_bottom = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
+		//delete tmp;
+		//ci->addIElement((InterfaceItem*)ci_g1_bottom, 1);
 	
-		ci_g1_bottom->createElementLine();
-		tmp = ci_g1_bottom->calculatePFNII(30, 70, 0);
-		ci_g1_bottom->addButton(tmp->third, tmp->fourth, 20, font, "TAKE", Color::White, Color::White,
-			Color(239, 135, 6, 255), Color(239, 155, 6, 255), false, 0, 0);
-		chest_items->addCallback(ci_g1_bottom->getButtonState(0), BUTTON_STATE::BTN_ACTIVE, 0,
-			&Form::activateForm, (Form*)ci_f0_top);
-		ci_g1_bottom->addButton(tmp->third, tmp->fourth, 20, font, "CLOSE", Color::White, Color::White,
-			Color(212, 24, 22, 255), Color(212, 24, 22, 255), false, 1, 0);
-		chest_items->addCallback(ci_g1_bottom->getButtonState(1), BUTTON_STATE::BTN_ACTIVE, 0,
-			&PopUpWindow::setPUWStateC, chest_items);
+		//ci_g1_bottom->createElementLine();
+		//tmp = ci_g1_bottom->calculatePFNII(30, 70, 0);
+		//ci_g1_bottom->addButton(tmp->third, tmp->fourth, 20, font, "TAKE", Color::White, Color::White,
+		//	Color(239, 135, 6, 255), Color(239, 155, 6, 255), false, 0, 0);
+		//chest_items->addCallback(ci_g1_bottom->getButtonState(0), BUTTON_STATE::BTN_ACTIVE, 0,
+		//	&Form::activateForm, (Form*)ci_f0_top);
+		//ci_g1_bottom->addButton(tmp->third, tmp->fourth, 20, font, "CLOSE", Color::White, Color::White,
+		//	Color(212, 24, 22, 255), Color(212, 24, 22, 255), false, 1, 0);
+		//chest_items->addCallback(ci_g1_bottom->getButtonState(1), BUTTON_STATE::BTN_ACTIVE, 0,
+		//	&PopUpWindow::setPUWStateC, chest_items);
 	
-		ci_g1_bottom->setAlignment("space around", "center 0");
-		ci->setAlignment("center 0", "space between 10");
+		//ci_g1_bottom->setAlignment("space around", "center 0");
+		//ci->setAlignment("center 0", "space between 10");
 
 		///////////////////////////////////////////////////////////////
 		///////////////////////////////////////////////////////////////
@@ -331,84 +331,54 @@
 	}
 	
 	void Level::update(){
-		if (chest_items->getState() == POP_UP_WINDOW_STATE::PUW_CLOSED) {
+		//if (chest_items->getState() == POP_UP_WINDOW_STATE::PUW_CLOSED) {
 			updatePlayer();
-		}
-		updateObjectsCollision();
+		//}
+		//updateObjectsCollision();
 	
 		updateView();
-		updateCursor();
 		updateMap();
-		all_static_items->update(Vector2f(Mouse::getPosition(*window)), myView.getCurrentViewCords());
+		//->update(Vector2f(Mouse::getPosition(*window)), myView.getCurrentViewCords());
 		//updateLifeBar();
 	
 		update_Enemy();
 	
-		updateCursor();
 	}
 	
 	
-	void Level::updateEvents()
+	bool Level::handleEvent(const sf::Event& event)
 	{
-		while (const std::optional event = window->pollEvent())
+		// Closed обрабатывается в Screen::handleSystemEvent, здесь его не нужно
+
+		if (const auto* key = event.getIf<sf::Event::KeyReleased>())
 		{
-			if (event->is<sf::Event::Closed>()) {
-				window->close();
-			}
-			if (const auto* key = event->getIf<sf::Event::KeyReleased>())
+			switch (key->code)
 			{
-				if (key->code == sf::Keyboard::Key::D)
-				{
-					player->resetAnimationTimer();
-				}
-				if (key->code == sf::Keyboard::Key::A)
-				{
-					player->resetAnimationTimer();
-				}
-				if (key->code == sf::Keyboard::Key::W)
-				{
-					player->resetAnimationTimer();
-					player->resetIsFlying();
-				}
-				if (key->code == sf::Keyboard::Key::S)
-				{
-					player->resetAnimationTimer();
-				}
-				if (key->code == sf::Keyboard::Key::Space)
-				{
-					player->resetAnimationTimer();
-					player->resetNTHJump();
-				}
+			case sf::Keyboard::Key::D:
+			case sf::Keyboard::Key::A:
+			case sf::Keyboard::Key::S:
+				player->resetAnimationTimer();
+				break;
+			case sf::Keyboard::Key::W:
+				player->resetAnimationTimer();
+				player->resetIsFlying();
+				break;
+			case sf::Keyboard::Key::Space:
+				player->resetAnimationTimer();
+				player->resetNTHJump();
+				break;
+			default: break;
 			}
-			if (const auto* wheel = event->getIf<sf::Event::MouseWheelScrolled>())
-			{
-				if (wheel->delta > 0)
-				{
-					player->change_weapon(1);
-					//player->changeHP(-1);
-				}
-				else
-				{
-					player->change_weapon(-1);
-				}
-			}
-			if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
-				if (key->code == sf::Keyboard::Key::E) {
-					if (object_available == OBJECT_TYPE::CHEST) {
-						std::cout << "chest" << std::endl;
-						available_object->useObject();
-						chest_items->setPUWStateO(0);
-					}
-					if (object_available == OBJECT_TYPE::SWITCH) {
-						std::cout << "switch" << std::endl;
-						available_object->useObject();
-					}
-					else {
-					std::cout << "nothing" << std::endl;
-					}
-				}
-			}
+			return false;
 		}
+
+		if (const auto* wheel = event.getIf<sf::Event::MouseWheelScrolled>())
+		{
+			player->change_weapon(wheel->delta > 0 ? 1 : -1);
+			return true;
+		}
+
+		return false;
 	}
 	
 	void Level::updateView()
@@ -575,12 +545,11 @@
 	
 		sandbox.second_render(*window, myView.getCurrentViewCords());
 
-		all_static_items->render(window);
 	
-		if (chest_items->getState() == POP_UP_WINDOW_STATE::PUW_OPENED) {
-			chest_items->update(FloatRect(window->getView().getCenter(), Vector2f(screenWidth, screenHeight)));
-			chest_items->render();
-		}
+		//if (chest_items->getState() == POP_UP_WINDOW_STATE::PUW_OPENED) {
+		//	chest_items->update(FloatRect(window->getView().getCenter(), Vector2f(screenWidth, screenHeight)));
+		//	chest_items->render();
+		//}
 
 	}
 	
@@ -658,11 +627,10 @@
 		//}
 		window->setView(myView.view);
 
-		game_state = GAME_STATE::CONTINUES;
+		//game_state = GAME_STATE::CONTINUES;
 		//while (game_state != GAME_STATE::FINISHED)
 		//{
-			updateGameState();
-			updateEvents();
+			//updateEvents();
 			//this bug has a beneficial effect
 			//if (game_state != GAME_STATE::PAUSED)
 		//	{

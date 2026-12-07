@@ -52,11 +52,17 @@ bool Screen::handleSystemEvent(const sf::Event& event) {
 	return false;
 }
 
+void Screen::reset() {
+	ui.closeAll();
+}
+
 void Screen::open() {
+	screenState = ScreenState::Open;
 	clock.restart();
 	while (screenState == ScreenState::Open && window.isOpen()) {
 		handleEvents();
 		update();
 		render();
 	}
+	reset();
 }

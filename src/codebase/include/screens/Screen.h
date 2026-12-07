@@ -21,6 +21,8 @@ protected:
 	virtual bool handleSystemEvent(const sf::Event& event);
 	// after everything - game page events
 	virtual bool onEvent(const sf::Event& event) { return false; };
+
+	virtual void reset();
 public:
 	virtual ~Screen() = default;
 	Screen(RenderWindow& w);
