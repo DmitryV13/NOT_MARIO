@@ -130,18 +130,19 @@ void Box::arrangeChildren(sf::FloatRect in) {
 
     // step 5: place the children; align works on the cross axis
     for (auto* k : kids) {
+        const Align a = k->getAlignSelf().value_or(m_align);
         Size ms = spec(k, true);
         float mainLen = ms.mode == Size::Mode::Fill ? perWeight * ms.value : desir(k, true);
 
         Size cs = spec(k, false);
         float crossSpace = availCross - mSum(k, false);
         bool stretch = cs.mode == Size::Mode::Fill ||
-            (m_align == Align::Stretch && cs.mode == Size::Mode::Content);
+            (a == Align::Stretch && cs.mode == Size::Mode::Content);
         float crossLen = std::max(0.f, stretch ? crossSpace : desir(k, false));
 
         float off = 0.f;
-        if (m_align == Align::Center)   off = (crossSpace - crossLen) / 2.f;
-        else if (m_align == Align::End) off = crossSpace - crossLen;
+        if (a == Align::Center)   off = (crossSpace - crossLen) / 2.f;
+        else if (a == Align::End) off = crossSpace - crossLen;
 
         float mainPos = pos + mStart(k, true);
         float crossPos = off + mStart(k, false);

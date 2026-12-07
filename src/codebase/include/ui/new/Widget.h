@@ -53,6 +53,7 @@ public:
     Size getHeight() const { return m_height; }
     Insets getMargin() const { return m_margin; }
     Insets getPadding() const { return m_padding; }
+    std::optional<Align> getAlignSelf() const { return m_alignSelf; }
     Vector2f desired() const { return m_desired; }
     bool isVisible() const { return m_visible; }
     bool isEffectivelyVisible() const {
@@ -90,6 +91,7 @@ protected:
     std::vector<std::unique_ptr<Widget>> m_children;
     Size m_width, m_height;
     Insets m_margin, m_padding;
+    std::optional<Align> m_alignSelf;
     FloatRect m_rect;
     Vector2f m_desired;
     bool m_visible = true;

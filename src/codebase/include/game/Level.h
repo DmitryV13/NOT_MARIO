@@ -43,6 +43,7 @@ private:
 	Player* player;
 	TileMap sandbox;
 	MyView myView;
+	View gameView;
 	//Cursor* cursor;
 
 	vector<BushKiller*>* bush_killers_vector;

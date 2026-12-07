@@ -7,6 +7,9 @@ namespace Environment {
     sf::Color defaultColor;
     double screen_width = 0;
     double screen_height = 0;
+    
+    short regime = 0;
+    short level = 0;
 
     // getters
     sf::Texture& getDummyTexture() { return dummyTexture; }
@@ -14,6 +17,8 @@ namespace Environment {
     double getScreenWidth() { return screen_width; }
     double getScreenHeight() { return screen_height; }
     sf::Color& getDefaultColor() { return defaultColor; }
+    short getLevel() { return level; }
+    short getRegime() { return regime; }
 
     // setters
     void setScreenSize(double w, double h) {
@@ -23,5 +28,13 @@ namespace Environment {
 
     void setDefaultColor(sf::Color& c) {
         defaultColor = c;
+    }
+
+    void setLevel(short l) {
+        level = l;
+    }
+
+    void setRegime(short r) {
+        regime = r;
     }
 }

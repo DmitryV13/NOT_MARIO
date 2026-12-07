@@ -5,7 +5,7 @@ HomeScreen::HomeScreen(RenderWindow& w)
 	: Screen(w) {
 
 	road_map_screen = new LobbyScreen(window);
-	setting_screen = new Setting(window);
+	setting_screen = new SettingScreen(window);
 
 	buildHomeScreen(ui);
 	addUICallbacks();
@@ -29,7 +29,7 @@ void HomeScreen::addUICallbacks() {
 		});
 
 	ui.findAs<GButton>("menu1_b")->onClick([this] { road_map_screen->open(); });
-	ui.findAs<GButton>("menu2_b")->onClick([this] { setting_screen->enter(&window); });
+	ui.findAs<GButton>("menu2_b")->onClick([this] { setting_screen->open(); });
 	ui.findAs<GButton>("menu3_b")->onClick([this] { window.close(); });
 }
 

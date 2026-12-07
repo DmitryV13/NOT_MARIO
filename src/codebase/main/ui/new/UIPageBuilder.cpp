@@ -474,3 +474,130 @@ void buildHomeScreen(UIManager& ui) {
 		.scale(5)
 		.visible(false);
 }
+
+void buildGameScreen(UIManager& ui){
+	Box& menuWindow = ui.createWindow("menu", { 800.f, 600.f });
+
+	Box& page = ui.root().add<Box>()
+		.width(Size::percent(100))
+		.height(Size::percent(100))
+		.justify(Justify::SpaceBetween);
+
+	//---------------------------------------------------------------
+	Box& header = page.add<Box>(Box::Dir::Row)
+		.justify(Justify::SpaceBetween);
+
+	Box& bars = header.add<Box>(Box::Dir::Column)
+		.margin(Insets(20))
+		.gap(5);
+
+	bars.add<GBar>()
+		.backImg(GTextureManager::getTexture("GUI/scales/redScale"), IntRect({ 0, 40 }, { 158, 20 }))
+		.fillImg(GTextureManager::getTexture("GUI/scales/redScale"), IntRect({ 6, 26 }, { 146, 8 }))
+		.frontImg(GTextureManager::getTexture("GUI/scales/redScale"), IntRect({ 0, 0 }, { 158, 20 }))
+		.range(0, 100)
+		.scale(4)
+		.fillOffset({ 6, 6 })
+		//.bind([this] { return player.hp; })
+		.value(57)
+		.id("hp_bar");
+
+	bars.add<GBar>()
+		.backImg(GTextureManager::getTexture("GUI/scales/blueScale"), IntRect({ 0, 40 }, { 158, 20 }))
+		.fillImg(GTextureManager::getTexture("GUI/scales/blueScale"), IntRect({ 6, 26 }, { 146, 8 }))
+		.frontImg(GTextureManager::getTexture("GUI/scales/blueScale"), IntRect({ 0, 0 }, { 158, 20 }))
+		.range(0, 100)
+		.scale(3)
+		.fillOffset({ 6, 6 })
+		//.bind([this] { return player.hp; })
+		.value(57)
+		.id("mana_bar");
+
+	Box& resources = header.add<Box>(Box::Dir::Row)
+		.align(Align::Start)
+		.padding(Insets(0, 30));
+
+	Box& resourcesWrapper = resources.add<Box>(Box::Dir::Row)
+		.gap(45);
+
+	//coins
+	Box& coins = resourcesWrapper.add<Box>(Box::Dir::Row)
+		.align(Align::Center);
+
+	coins.add<GImage>()
+		.img(GTextureManager::getTexture("GUI/resources/coin"))
+		.scale(5);
+
+	coins.add<GLabel>()
+		.font(FontManager::getFont("Pixel"))
+		.textSize(25)
+		.id("coins_t")
+		.text("1000/1000");
+
+	//red mana
+	Box& rmana = resourcesWrapper.add<Box>(Box::Dir::Row)
+		.align(Align::Center);
+
+	rmana.add<GImage>()
+		.img(GTextureManager::getTexture("GUI/resources/redSplinter"))
+		.scale(5);
+
+	rmana.add<GLabel>()
+		.font(FontManager::getFont("Pixel"))
+		.textSize(25)
+		.id("rmana_t")
+		.text("1000/1000");
+
+	//blue mana
+	Box& bmana = resourcesWrapper.add<Box>(Box::Dir::Row)
+		.align(Align::Center);
+
+	bmana.add<GImage>()
+		.img(GTextureManager::getTexture("GUI/resources/blueSplinter"))
+		.scale(5);
+
+	bmana.add<GLabel>()
+		.font(FontManager::getFont("Pixel"))
+		.textSize(25)
+		.id("bmana_t")
+		.text("1000/1000");
+
+	GButton& menuButton = header.add<GButton>()
+		.alignSelf(Align::Start)
+		.img(GTextureManager::getTexture("GUI/buttons/menuShortcut"))
+		.id("open_menu")
+		.height(Size::content())
+		.margin(Insets(30))
+		.background(Color(0, 0, 0, 0))
+		.padding(Insets(0, 0));
+
+	menuButton.icon()->region(sf::IntRect({ 0, 0 }, { 16, 16 }))
+		.scale(5);
+
+	// menu window
+
+	menuWindow.justify(Justify::Start)
+		.align(Align::Center)
+		.gap(20)
+		.background(Color(28, 26, 47));
+
+	menuWindow.add<GLabel>()
+		.font(FontManager::getFont("Pixel"))
+		.textSize(50)
+		.text("MENU")
+		.margin(Insets(0, 30));
+
+	menuWindow.add<GButton>()
+		.text("Return to lobby", 40, &FontManager::getFont("Pixel"))
+		.id("return_to_lobby")
+		.padding(Insets(0))
+		.colors(Color::Transparent, Color::Transparent, Color::Transparent)
+		.hoverTextOutline(true, 6, Color::Black);
+
+	menuWindow.add<GButton>()
+		.text("Close", 40, &FontManager::getFont("Pixel"))
+		.id("close")
+		.padding(Insets(0))
+		.colors(Color::Transparent, Color::Transparent, Color::Transparent)
+		.hoverTextOutline(true, 6, Color::Black);
+}

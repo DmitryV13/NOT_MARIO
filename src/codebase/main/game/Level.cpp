@@ -13,55 +13,15 @@
 
 		warehouse = new Warehouse();
 		t_manager = new TextureManager();
-
+		gameView = View(sf::FloatRect(
+			{ 0.f, 0.f },
+			{ static_cast<float>(Environment::getScreenWidth()), static_cast<float>(Environment::getScreenHeight()) }
+		));
 		//-1-random generation, 2-set positions
-		Font* font = nullptr;
-		try {
-			font = new sf::Font("Fonts/Pixel.ttf");
-		}
-		catch (const sf::Exception& e) {
-			std::cout << "Error -> RoadMap -> couldn't load text font: "
-				<< e.what() << std::endl;
-		}
-		//Chest* ooo=new Chest();
-		//
-		//auto df = sandbox.getObjects();
-		//for (int i = 0; i < df.size(); i++) {
-		//	if (df[i]->getOType() == OBJECT_TYPE::CHEST) {
-		//		ooo = (Chest*)(df[i]);
-		//		break;
-		//	}
-		//}
+		Font* font = &FontManager::getFont("Pixel");
 	
-		all_static_items = new Group(0, 0, screenWidth, screenHeight);
-		pause_menu = new PopUpWindow(screenWidth, screenHeight, 800, 800, window);
-		level_inventory = new PopUpWindow(screenWidth, screenHeight, 600, 1000, window);
 		chest_items = new PopUpWindow(screenWidth, screenHeight, 600, 500, window);
-		///////////////////////////////////////////////////////////////
-		///////////////////////////////////////////////////////////////
-		pause_menu->addLabel(screenWidth, screenHeight, "Menu", font, 60, 10);
-		pause_menu->addBackground(sandbox.getMapWidth(), sandbox.getMapHeight(), Color(59, 66, 73, 87));
-		pause_menu->createGroupLine();
-	
-		CRect<float>* tmp = pause_menu->calculatePFNG(100, 100, 0);
-		Group* pm = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
-		delete tmp;
-	
-		pm->createElementLine();
-		pm->addButton(40, font, "CONTINUE", Environment::getDefaultColor(), 0, 0);
-	
-		pm->createElementLine();
-		pm->addButton(40, font, "SETTINGS", Environment::getDefaultColor(), 1, 1);
-	
-		pm->createElementLine();
-		pm->addButton(40, font, "BACK TO LOBBY", Environment::getDefaultColor(), 2, 2);
-	
-		pm->setAlignment("center auto", "center 50");
-		pause_menu->addCallback(pm->getButtonState(0), (short)BUTTON_STATE::BTN_ACTIVE, 0, &Level::continueGame, this);
-	
-		pause_menu->addCallback(pm->getButtonState(2), (short)BUTTON_STATE::BTN_ACTIVE, 0, &Level::finishGame, this);
-		pause_menu->addGroup(pm, 0);
-	
+		
 		///////////////////////////////////////////////////////////////
 		///////////////////////////////////////////////////////////////
 	
@@ -69,7 +29,7 @@
 		chest_items->addBackground(sandbox.getMapWidth(), sandbox.getMapHeight(), Color(59, 66, 73, 87));
 		chest_items->createGroupLine();
 	
-		tmp = chest_items->calculatePFNG(100, 100, 0);
+		CRect<float>* tmp = chest_items->calculatePFNG(100, 100, 0);
 		Group* ci = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
 		delete tmp;
 		chest_items->addGroup(ci, 0);
@@ -118,38 +78,6 @@
 		///////////////////////////////////////////////////////////////
 
 		initPlayer(level);
-
-		///////////////////////////////////////////////////////////////
-		///////////////////////////////////////////////////////////////
-	
-		all_static_items->createElementLine();
-		tmp = all_static_items->calculatePFNII(20, 30, 0);
-		Group* asi_g0_left = new Group(tmp->first, tmp->second, tmp->third, tmp->fourth);
-		all_static_items->addIElement((InterfaceItem*)asi_g0_left, 0);
-		delete tmp;
-
-		asi_g0_left->createElementLine();
-		tmp = asi_g0_left->calculatePFNII(100, 15, 0);
-		ScaleParameterBar* asi_spb_top = new ScaleParameterBar(tmp->first, tmp->second, tmp->third, tmp->fourth,
-			player->getGeneralInfo()->getHp(), player->getGeneralInfo()->getMaxHP(), t_manager, warehouse,
-			"RedScaleBar");
-		delete tmp;
-		asi_g0_left->addIElement((InterfaceItem*)asi_spb_top, 0);
-
-		asi_g0_left->createElementLine();
-		tmp = asi_g0_left->calculatePFNII(90, 15, 0);
-		ScaleParameterBar* asi_spb_bottom = new ScaleParameterBar(tmp->first, tmp->second, tmp->third, tmp->fourth,
-			player->getGeneralInfo()->getMana(), player->getGeneralInfo()->getMaxMana(), t_manager, warehouse,
-			"BlueScaleBar");
-		delete tmp;
-		asi_g0_left->addIElement((InterfaceItem*)asi_spb_bottom, 1);
-
-		asi_g0_left->setAlignment("left 0", "top 0");
-		all_static_items->setAlignment("left 10", "top 10");
-		///////////////////////////////////////////////////////////////
-		///////////////////////////////////////////////////////////////
-		life_bar = new ScaleParameterBar();
-	
 		
 		menu_timer.restart();
 		if (regime == -1)
@@ -345,35 +273,6 @@
 		}
 	}
 	
-	void Level::updateGameMenu()
-	{
-		pause_menu->update(myView.getCurrentViewCords());
-	}
-	
-	
-	void Level::updateGameState()
-	{
-		if (menu_timer.getElapsedTime().asSeconds() >= 0.2f)
-		{
-			if (Keyboard::isKeyPressed(sf::Keyboard::Key::Backspace))
-			{
-				if (game_state == GAME_STATE::PAUSED)
-				{
-					game_state = GAME_STATE::CONTINUES;
-				}
-				else
-				{
-					game_state = GAME_STATE::PAUSED;
-				}
-				menu_timer.restart();
-			}
-			if (Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
-			{
-				game_state = GAME_STATE::FINISHED;
-			}
-		}
-	}
-	
 	void Level::updateMap()
 	{
 		sandbox.update(*window, myView.getCurrentViewCords());
@@ -515,19 +414,6 @@
 	void Level::updateView()
 	{
 		myView.updateView(player->getGlobalBounds());
-	}
-	
-	
-	void Level::renderGameMenu()
-	{
-		pause_menu->render();
-	}
-	
-	void Level::updateCursor()
-	{
-		//sf::Vector2f p(sf::Mouse::getPosition(window));
-		//cursor->update(sf::Vector2f(sf::Mouse::getPosition(window)));
-		//std::cout << p.x << "  " << p.y<< std::endl;
 	}
 	
 	void Level::update_Enemy()
@@ -673,11 +559,6 @@
 		sandbox.first_render(*window, myView.getCurrentViewCords());
 	}
 	
-	void Level::renderCursor()
-	{
-		//cursor->render(window);
-	}
-	
 	void Level::updatePlayer()
 	{
 		player->update(window, myView.getCurrentViewCords());
@@ -685,30 +566,22 @@
 	
 	void Level::render()
 	{
-		window->clear(Color::White);
+		window->setView(myView.view);
+
 	
 		renderMap();
 		renderPLayer();
 		renderEnemy();
 	
 		sandbox.second_render(*window, myView.getCurrentViewCords());
-		renderCursor();
-		window->setView(myView.view);
 
 		all_static_items->render(window);
-		//renderLifeBar();
 	
 		if (chest_items->getState() == POP_UP_WINDOW_STATE::PUW_OPENED) {
 			chest_items->update(FloatRect(window->getView().getCenter(), Vector2f(screenWidth, screenHeight)));
 			chest_items->render();
 		}
-	
-		if (game_state == GAME_STATE::PAUSED)
-		{
-			updateGameMenu();
-			renderGameMenu();
-		}
-		window->display();
+
 	}
 	
 	void Level::renderEnemy()
@@ -777,29 +650,26 @@
 }
 	
 	
-	void Level::renderLifeBar()
-	{
-		//life_bar->render(window);
-	}
-	
 	
 	void Level::start()
 	{
 		//if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
 		//	int y = 0;
 		//}
+		window->setView(myView.view);
+
 		game_state = GAME_STATE::CONTINUES;
-		while (game_state != GAME_STATE::FINISHED)
-		{
+		//while (game_state != GAME_STATE::FINISHED)
+		//{
 			updateGameState();
 			updateEvents();
 			//this bug has a beneficial effect
-			if (game_state != GAME_STATE::PAUSED)
-			{
+			//if (game_state != GAME_STATE::PAUSED)
+		//	{
 				update();
-			}
-			render();
-		}
+			//}
+			//render();
+		//}
 	}
 	
 	void Level::initWeapons()

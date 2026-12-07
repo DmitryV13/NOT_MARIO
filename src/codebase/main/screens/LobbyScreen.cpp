@@ -3,6 +3,9 @@
 
 LobbyScreen::LobbyScreen(RenderWindow& w)
 	: Screen(w) {
+
+	game_screen = new GameScreen(window);
+
 	buildLobbyScreen(ui);
 	addUICallbacks();
 }
@@ -16,13 +19,18 @@ void LobbyScreen::addUICallbacks() {
 	ui.findAs<GButton>("levels_close_b")->onClick([this] { ui.hideWindow("levels"); });
 
 	ui.findAs<GButton>("static_level_button1")->onClick([this] { 
-		Level* level;
-		level = new Level(&window, 4, 1);
-		level->start();
-		delete level;
+		//Level* level;
+		//level = new Level(&window, 4, 1);
+		//level->start();
+		//delete level;
+		Environment::setLevel(4);
+		Environment::setRegime(1);
+		game_screen->open();
 		});
 
 	ui.findAs<GButton>("static_level_button2")->onClick([this] {
+		Environment::setLevel(5);
+		Environment::setRegime(1);
 		Level* level;
 		level = new Level(&window, 5, 1);
 		level->start();
