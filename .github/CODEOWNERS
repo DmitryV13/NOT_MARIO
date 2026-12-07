@@ -1,0 +1,5 @@
+# Protect all files
+* @DmitryV13
+
+# Protect CODEOWNERS itself
+/.github/CODEOWNERS @DmitryV13
