@@ -4,9 +4,12 @@ using namespace::sf;
 
 class TextureManager {
 private:
-	vector<unordered_map<string, Texture>> textures;
-public:
-	TextureManager();
-	Texture& getTexture(int index, string name);
-};
+    static std::unordered_map<std::string, Texture> textures;
 
+public:
+    TextureManager() = delete;
+
+    static void initialize(const std::string& directory);
+    static Texture& getTexture(const std::string& name);
+    static void clear();
+};

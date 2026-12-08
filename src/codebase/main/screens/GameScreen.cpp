@@ -3,7 +3,7 @@
 
 GameScreen::GameScreen(RenderWindow& w)
 	: Screen(w) {
-	buildGameScreen(ui);
+	buildGameScreen(uiManager);
 	addUICallbacks();
 }
 
@@ -14,9 +14,9 @@ void GameScreen::createGameLevel() {
 }
 
 void GameScreen::addUICallbacks() {
-	ui.findAs<GButton>("return_to_lobby")->onClick([this] { screenState = ScreenState::Closed; });
-	ui.findAs<GButton>("open_menu")->onClick([this] { ui.openWindow("menu"); });
-	ui.findAs<GButton>("close")->onClick([this] { ui.hideWindow("menu"); });
+	uiManager.findAs<Button>("return_to_lobby")->onClick([this] { screenState = ScreenState::Closed; });
+	uiManager.findAs<Button>("open_menu")->onClick([this] { uiManager.openWindow("menu"); });
+	uiManager.findAs<Button>("close")->onClick([this] { uiManager.hideWindow("menu"); });
 }
 
 // temporary solution
@@ -40,7 +40,7 @@ void GameScreen::update() {
 	level->start();
 
 	window.setView(uiView);
-	ui.update(dt);
+	uiManager.update(dt);
 }
 
 void GameScreen::render() {
@@ -55,6 +55,6 @@ void GameScreen::render() {
 
 	window.setView(uiView);
 	// ui rendering, camera is not moved for ui
-	ui.draw(window);
+	uiManager.draw(window);
 	window.display();
 }

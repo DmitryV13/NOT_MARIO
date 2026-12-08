@@ -5,7 +5,7 @@ using namespace sf;
 #include "screens/LobbyScreen.h"
 #include "screens/SettingScreen.h"
 #include "screens/Screen.h"
-#include "ui/new/UIPageBuilder.h"
+#include "ui/UIPageBuilder.h"
 
 class HomeScreen : public Screen {
 protected:

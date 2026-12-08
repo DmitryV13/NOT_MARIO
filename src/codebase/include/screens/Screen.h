@@ -2,7 +2,9 @@
 
 using namespace sf;
 
-#include "ui/new/UIManager.h"
+#include "ui/UIManager.h"
+
+using namespace ui;
 
 class Screen {
 public:
@@ -10,7 +12,7 @@ public:
 protected:
 	ScreenState screenState = ScreenState::Open;
 	RenderWindow& window;
-	UIManager ui;
+	UIManager uiManager;
 	sf::Clock clock;
 
 	virtual void addUICallbacks() = 0;

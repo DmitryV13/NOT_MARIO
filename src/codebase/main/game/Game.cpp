@@ -8,7 +8,7 @@
 	}
 
 	void Game::initResources() {
-		GTextureManager::initialize("Textures");
+		TextureManager::initialize("Textures");
 		FontManager::initialize("Fonts");
 	}
 

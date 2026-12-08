@@ -1,4 +1,5 @@
 #pragma once
+
 #include "common/Environment.h"
 #include "map/Tile.h"
 #include "map/TileAnim.h"
@@ -7,11 +8,7 @@
 #include "map/AnimObject.h"
 #include "map/MovingAnimObject.h"
 #include "map/MovingObject.h"
-#include "map/Chest.h"
 #include "map/Switch.h"
-#include "game/WarehouseItem.h"
-
-
 
 class TileMap {
 private:

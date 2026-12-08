@@ -1,11 +1,11 @@
 #include "stdafx.h"
 #include "game/GameLevelFactory.h"
 
-Level* GameLevelFactory::create(RenderWindow* window, int level, int regime) {
-    return new Level(window, level, regime);
+GameLevel* GameLevelFactory::create(RenderWindow* window, int level, int regime) {
+    return new GameLevel(window, level, regime);
 }
 
-Level* GameLevelFactory::create(RenderWindow* window) {
+GameLevel* GameLevelFactory::create(RenderWindow* window) {
     return create(window, getLevel(), getRegime());
 }
 

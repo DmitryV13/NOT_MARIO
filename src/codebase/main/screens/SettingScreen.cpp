@@ -3,14 +3,14 @@
 
 SettingScreen::SettingScreen(RenderWindow& w)
 	: Screen(w) {
-	buildGameScreen(ui);
+	buildGameScreen(uiManager);
 	addUICallbacks();
 }
 
 void SettingScreen::addUICallbacks() {
-	ui.findAs<GButton>("return_to_lobby")->onClick([this] { screenState = ScreenState::Closed; });
-	ui.findAs<GButton>("open_menu")->onClick([this] { ui.openWindow("menu"); });
-	ui.findAs<GButton>("close")->onClick([this] { ui.hideWindow("menu"); });
+	uiManager.findAs<Button>("return_to_lobby")->onClick([this] { screenState = ScreenState::Closed; });
+	uiManager.findAs<Button>("open_menu")->onClick([this] { uiManager.openWindow("menu"); });
+	uiManager.findAs<Button>("close")->onClick([this] { uiManager.hideWindow("menu"); });
 
-	ui.openWindow("demo");
+	uiManager.openWindow("demo");
 }

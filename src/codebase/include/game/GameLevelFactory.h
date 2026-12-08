@@ -2,7 +2,7 @@
 
 using namespace sf;
 
-#include "game/Level.h"
+#include "game/GameLevel.h"
 
 class GameLevelFactory {
 private:
@@ -16,6 +16,6 @@ public:
     static int getLevel();
     static int getRegime();
 
-    static Level* create(RenderWindow* window, int level, int regime);
-    static Level* create(RenderWindow* window);
+    static GameLevel* create(RenderWindow* window, int level, int regime);
+    static GameLevel* create(RenderWindow* window);
 };

@@ -3,8 +3,8 @@
 using namespace sf;
 
 #include "screens/Screen.h"
-#include "ui/new/UIPageBuilder.h"
-#include "game/Level.h"
+#include "ui/UIPageBuilder.h"
+#include "game/GameLevel.h"
 #include "screens/GameScreen.h"
 #include "game/GameLevelFactory.h"
 

@@ -3,13 +3,13 @@
 using namespace sf;
 
 #include "screens/Screen.h"
-#include "ui/new/UIPageBuilder.h"
-#include "game/Level.h"
+#include "ui/UIPageBuilder.h"
+#include "game/GameLevel.h"
 #include "game/GameLevelFactory.h"
 
 class GameScreen : public Screen {
 protected:
-	Level* level = nullptr;
+	GameLevel* level = nullptr;
 
 	void addUICallbacks() override;
 

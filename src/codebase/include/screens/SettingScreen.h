@@ -3,7 +3,7 @@
 using namespace sf;
 
 #include "screens/Screen.h"
-#include "ui/new/UIPageBuilder.h"
+#include "ui/UIPageBuilder.h"
 
 class SettingScreen : public Screen {
 protected:

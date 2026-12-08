@@ -6,19 +6,19 @@ LobbyScreen::LobbyScreen(RenderWindow& w)
 
 	game_screen = new GameScreen(window);
 
-	buildLobbyScreen(ui);
+	buildLobbyScreen(uiManager);
 	addUICallbacks();
 }
 
 void LobbyScreen::addUICallbacks() {
-	ui.findAs<GButton>("back_b")->onClick([this] { screenState = ScreenState::Closed; });
+	uiManager.findAs<Button>("back_b")->onClick([this] { screenState = ScreenState::Closed; });
 
-	ui.findAs<GButton>("next_b")->onClick([this] { ui.findAs<Gallery>("gal")->nextImg(); });
-	ui.findAs<GButton>("previous_b")->onClick([this] { ui.findAs<Gallery>("gal")->previousImg(); });
-	ui.findAs<GButton>("play_b")->onClick([this] { ui.openWindow("levels"); });
-	ui.findAs<GButton>("levels_close_b")->onClick([this] { ui.hideWindow("levels"); });
+	uiManager.findAs<Button>("next_b")->onClick([this] { uiManager.findAs<Gallery>("gal")->nextImg(); });
+	uiManager.findAs<Button>("previous_b")->onClick([this] { uiManager.findAs<Gallery>("gal")->previousImg(); });
+	uiManager.findAs<Button>("play_b")->onClick([this] { uiManager.openWindow("levels"); });
+	uiManager.findAs<Button>("levels_close_b")->onClick([this] { uiManager.hideWindow("levels"); });
 
-	ui.findAs<GButton>("static_level_button1")->onClick([this] { 
+	uiManager.findAs<Button>("static_level_button1")->onClick([this] {
 		//Level* level;
 		//level = new Level(&window, 4, 1);
 		//level->start();
@@ -29,7 +29,7 @@ void LobbyScreen::addUICallbacks() {
 		game_screen->open();
 		});
 
-	ui.findAs<GButton>("static_level_button2")->onClick([this] {
+	uiManager.findAs<Button>("static_level_button2")->onClick([this] {
 		GameLevelFactory::setLevel(5);
 		GameLevelFactory::setRegime(1);
 		//Level* level;
@@ -40,7 +40,7 @@ void LobbyScreen::addUICallbacks() {
 		game_screen->open();
 		});
 
-	ui.findAs<GButton>("infinite_level_button1")->onClick([this] {
+	uiManager.findAs<Button>("infinite_level_button1")->onClick([this] {
 		//Level* level;
 		//level = new Level(&window, 1, -1);
 		//level->start();
@@ -51,7 +51,7 @@ void LobbyScreen::addUICallbacks() {
 		game_screen->open();
 		});
 
-	ui.findAs<GButton>("infinite_level_button2")->onClick([this] {
+	uiManager.findAs<Button>("infinite_level_button2")->onClick([this] {
 		//Level* level;
 		//level = new Level(&window, 2, -1);
 		//level->start();
@@ -62,7 +62,7 @@ void LobbyScreen::addUICallbacks() {
 		game_screen->open();
 		});
 
-	ui.findAs<GButton>("infinite_level_button3")->onClick([this] {
+	uiManager.findAs<Button>("infinite_level_button3")->onClick([this] {
 		//Level* level;
 		//level = new Level(&window, 3, -1);
 		//level->start();
