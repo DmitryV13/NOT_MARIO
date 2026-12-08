@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 using sf::Sprite;
 using sf::RenderWindow;
@@ -14,7 +14,7 @@ class HealthBarEnemy
 {
 private:
 	Texture HealthBarEnemy_t_;
-	Sprite HealthBarEnemy_S_{ Global::dummyTexture };
+	Sprite HealthBarEnemy_S_{ Environment::dummyTexture };
 	IntRect standard_frame;
 	Clock manifestation_timer;
 	short HP_S;

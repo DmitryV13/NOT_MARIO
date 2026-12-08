@@ -349,7 +349,7 @@ void TileMap::init_chest(short int level)
 
 	while (fin >> objectName >> pos_x >> pos_y >> size_w >> size_h >> anim_f >> anim_q >> anim_t >> filling)
 	{
-		object.push_back(new Chest{ objectName, pos_x, pos_y, size_w, size_h, anim_f, anim_q, anim_t, filling});
+		//object.push_back(new Chest{ objectName, pos_x, pos_y, size_w, size_h, anim_f, anim_q, anim_t, filling});
 	}
 
 	fin.close();

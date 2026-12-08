@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 #include "map/Map.h"
 #include "map/TileMap.h"
@@ -20,7 +20,7 @@ protected:
 	TileMap* sandbox;
 	short attack;
 	Texture leaf_T;
-	Sprite leaf_S{ Global::dummyTexture };
+	Sprite leaf_S{ Environment::dummyTexture };
 	IntRect current_frame;
 	Clock animation_timer;
 	bool animation_switch;

@@ -1,5 +1,6 @@
 #pragma once
-#include "common/Global.hpp"
+
+#include "common/Environment.h"
 #include "map/Tile.h"
 #include "map/TileAnim.h"
 #include "map/TileFactory.h"
@@ -7,18 +8,14 @@
 #include "map/AnimObject.h"
 #include "map/MovingAnimObject.h"
 #include "map/MovingObject.h"
-#include "map/Chest.h"
 #include "map/Switch.h"
-#include "game/WarehouseItem.h"
-
-
 
 class TileMap {
 private:
 	
 	int bim = 2;
 	sf::Texture background_T;
-	sf::Sprite backround_S{ Global::dummyTexture };
+	sf::Sprite backround_S{ Environment::dummyTexture };
 	bool background_loaded = false;
 
 	Tile ****tilemap;

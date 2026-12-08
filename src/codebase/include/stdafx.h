@@ -6,11 +6,19 @@
 #include <string>
 #include <cstdlib>
 #include <chrono>
-#include <cstdlib>
 #include <random>
 #include <cmath>
 #include <fstream>
 #include <functional>
+#include <algorithm>
+#include <iterator>
+#include <memory>
+#include <optional>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <utility>
+#include <ctime>
 
 using std::vector;
 using std::pair;
@@ -23,4 +31,6 @@ using std::stack;
 #include <SFML/Audio.hpp>
 #include <SFML/Window.hpp>
 
-#include "common/CRect.h"
+#include "common/Environment.h"
+#include "common/TextureManager.h"
+#include "common/FontManager.h"

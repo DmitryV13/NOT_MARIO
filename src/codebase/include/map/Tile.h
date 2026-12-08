@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 using sf::Clock;
 
@@ -9,7 +9,7 @@ protected:
 
 	std::string tileName;
 	sf::Texture tile_T;
-	sf::Sprite	tile_S{ Global::dummyTexture };
+	sf::Sprite	tile_S{ Environment::dummyTexture };
 	float texture_size_W;
 	float texture_size_H;
 	short int interaction;

@@ -1,5 +1,5 @@
 #pragma once
-#include "common/Global.hpp"
+#include "common/Environment.h"
 
 #include "units/player/enums/PLAYER_ANIMATION_SATES.h"
 #include "equipment/Weapon.h"
@@ -17,7 +17,7 @@ private:
 	TileMap* sandbox;
 
 	Texture bow_T;
-	Sprite bow_S{ Global::dummyTexture };
+	Sprite bow_S{ Environment::dummyTexture };
 
 	vector<vector<Enemy*>*> enemies;
 
