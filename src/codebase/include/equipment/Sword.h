@@ -12,32 +12,32 @@ using namespace::sf;
 
 class Sword : public Weapon{
 private:
-	Texture sword_T;
-	Sprite sword_S{ Environment::dummyTexture };
+	Texture m_swordT;
+	Sprite m_swordS{ Environment::dummyTexture };
 	
-	vector<vector<Enemy*>*> enemies;
+	vector<vector<Enemy*>*> m_enemies;
 
-	IntRect currentFrame;
-	Clock animationTimer;
-	short animationState;
-	bool animationSwitch;
-	bool attack_activation;
-	short side_of_attack;
-	short previous_side;
+	IntRect m_currentFrame;
+	Clock m_animationTimer;
+	short m_animationState;
+	bool m_animationSwitch;
+	bool m_attackActivation;
+	short m_sideOfAttack;
+	short m_previousSide;
 
 	void initTexture();
-	void initSprite(Vector2f player_position, FloatRect player_bounds);
+	void initSprite(Vector2f playerPosition, FloatRect playerBounds);
 	void initVariables();
 	void initAnimation();
 
 public:
-	Sword(Vector2f player_position, FloatRect player_bounds, const vector<vector<Enemy*>*>& enemies_);
+	Sword(Vector2f playerPosition, FloatRect playerBounds, const vector<vector<Enemy*>*>& p_enemies);
 
-	void update(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords) override;
-	void updatePosition(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords);
+	void update(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords) override;
+	void updatePosition(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords);
 	void updateAnimation();
 
 	void render(RenderTarget& target) override;
 
-	void attack(short side_attack, Vector2f mouse_pos, FloatRect view_cord, bool is_btn_pressed) override;
+	void attack(short sideAttack, Vector2f mousePos, FloatRect viewCord, bool isBtnPressed) override;
 };

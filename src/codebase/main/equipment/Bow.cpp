@@ -1,71 +1,71 @@
 #include "stdafx.h"
 #include "equipment/Bow.h"
 
-	Bow::Bow(Vector2f player_position, FloatRect player_bounds, TileMap* sandbox_, const vector<vector<Enemy*>*>& enemies_)
-		:enemies(enemies_), sandbox(sandbox_) {
+	Bow::Bow(Vector2f playerPosition, FloatRect playerBounds, TileMap* p_sandbox, const vector<vector<Enemy*>*>& p_enemies)
+		:m_enemies(p_enemies), m_sandbox(p_sandbox) {
 		initTexture();
-		initSprite(player_position, player_bounds);
+		initSprite(playerPosition, playerBounds);
 		initVariables();
 	}
 
 	void Bow::initTexture(){
-		if (!bow_T.loadFromFile("Textures/Weapons/bow1.png")) {
+		if (!m_bowT.loadFromFile("Textures/Weapons/bow1.png")) {
 			std::cout << "Error -> Bow -> couldn't load bow texture" << std::endl;
 		}
 	}
 	
-	void Bow::initSprite(Vector2f player_position, FloatRect player_bounds){
-		bow_S.setTexture(bow_T);
-		currentFrame = IntRect(sf::Vector2i(0, 0), sf::Vector2i(36, 74));
-		bow_S.setTextureRect(currentFrame);
-		bow_S.setOrigin(sf::Vector2f(18, 37));
-		bow_S.setPosition(sf::Vector2f(player_position.x + 27, player_position.y + 41));
+	void Bow::initSprite(Vector2f playerPosition, FloatRect playerBounds){
+		m_bowS.setTexture(m_bowT);
+		m_currentFrame = IntRect(sf::Vector2i(0, 0), sf::Vector2i(36, 74));
+		m_bowS.setTextureRect(m_currentFrame);
+		m_bowS.setOrigin(sf::Vector2f(18, 37));
+		m_bowS.setPosition(sf::Vector2f(playerPosition.x + 27, playerPosition.y + 41));
 	}
 	
 	void Bow::initVariables(){
-		attack_activation = false;
-		bow_pulled = false;
-		side_of_attack = 0;
-		previous_side = 0;
+		m_attackActivation = false;
+		m_bowPulled = false;
+		m_sideOfAttack = 0;
+		m_previousSide = 0;
 	}
 	
 	void Bow::initAnimation(){
-		animationTimer.restart();
+		m_animationTimer.restart();
 	}
 	
-	void Bow::update(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords){
-		updatePosition(player_position, player_side, window, view_cords);
+	void Bow::update(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords){
+		updatePosition(playerPosition, playerSide, window, viewCords);
 		updateAnimation();
 	}
 	
-	void Bow::updatePosition(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords){
+	void Bow::updatePosition(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords){
 		Vector2f mouse_pos(Mouse::getPosition(*window));
-		if (player_side == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
-			currentFrame.size.x = 36.f;
-			if (previous_side == 0) {
-				previous_side = 1;
-				currentFrame.position.x -= 36.f;
+		if (playerSide == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
+			m_currentFrame.size.x = 36.f;
+			if (m_previousSide == 0) {
+				m_previousSide = 1;
+				m_currentFrame.position.x -= 36.f;
 			}
-			bow_S.setTextureRect(currentFrame);
-			bow_S.setPosition(sf::Vector2f(player_position.x + 27, player_position.y + 41));
-			rot_angle = 180 / 3.14 * std::atan2(mouse_pos.y + (view_cords.position.y - view_cords.size.y / 2) - bow_S.getPosition().y, mouse_pos.x + (view_cords.position.x - view_cords.size.x / 2) - bow_S.getPosition().x);
-			bow_S.setRotation(degrees(rot_angle));
+			m_bowS.setTextureRect(m_currentFrame);
+			m_bowS.setPosition(sf::Vector2f(playerPosition.x + 27, playerPosition.y + 41));
+			m_rotAngle = 180 / 3.14 * std::atan2(mouse_pos.y + (viewCords.position.y - viewCords.size.y / 2) - m_bowS.getPosition().y, mouse_pos.x + (viewCords.position.x - viewCords.size.x / 2) - m_bowS.getPosition().x);
+			m_bowS.setRotation(degrees(m_rotAngle));
 		}
 		else {
-			if (previous_side == 1) {
-				previous_side = 0;
-				currentFrame.position.x += 36.f;
+			if (m_previousSide == 1) {
+				m_previousSide = 0;
+				m_currentFrame.position.x += 36.f;
 			}
-			currentFrame.size.x = -36.f;
-			bow_S.setTextureRect(currentFrame);
+			m_currentFrame.size.x = -36.f;
+			m_bowS.setTextureRect(m_currentFrame);
 			//21-82
-			bow_S.setPosition(sf::Vector2f(player_position.x + 21, player_position.y + 41));
-			rot_angle =180 / 3.14 * std::atan2(mouse_pos.y + (view_cords.position.y - view_cords.size.y / 2) - bow_S.getPosition().y, mouse_pos.x + (view_cords.position.x - view_cords.size.x / 2) - bow_S.getPosition().x);
-			bow_S.setRotation(degrees(180 + rot_angle));
+			m_bowS.setPosition(sf::Vector2f(playerPosition.x + 21, playerPosition.y + 41));
+			m_rotAngle =180 / 3.14 * std::atan2(mouse_pos.y + (viewCords.position.y - viewCords.size.y / 2) - m_bowS.getPosition().y, mouse_pos.x + (viewCords.position.x - viewCords.size.x / 2) - m_bowS.getPosition().x);
+			m_bowS.setRotation(degrees(180 + m_rotAngle));
 		}
-		if (!arrows.empty() && !arrows[arrows.size() - 1]->isFlying()) {
-			arrows[arrows.size() - 1]->setPosition(bow_S.getPosition());
-			arrows[arrows.size() - 1]->setRotationAngle(rot_angle);
+		if (!m_arrows.empty() && !m_arrows[m_arrows.size() - 1]->isFlying()) {
+			m_arrows[m_arrows.size() - 1]->setPosition(m_bowS.getPosition());
+			m_arrows[m_arrows.size() - 1]->setRotationAngle(m_rotAngle);
 		}
 	}
 
@@ -74,40 +74,40 @@
 	}
 	
 	void Bow::updateAnimation(){
-		//if (attack_activation) {
-		if (side_of_attack == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
-			if (animationTimer.getElapsedTime().asSeconds() >= 0.1f) {
-				if (!bow_pulled && Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
-					currentFrame.position.y = 0;
-					if (currentFrame.position.x == 0) {
-						arrows.push_back(new Arrow(bow_S.getPosition(), side_of_attack, sandbox, enemies));
+		//if (m_attackActivation) {
+		if (m_sideOfAttack == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
+			if (m_animationTimer.getElapsedTime().asSeconds() >= 0.1f) {
+				if (!m_bowPulled && Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
+					m_currentFrame.position.y = 0;
+					if (m_currentFrame.position.x == 0) {
+						m_arrows.push_back(new Arrow(m_bowS.getPosition(), m_sideOfAttack, m_sandbox, m_enemies));
 					}
-					currentFrame.position.x += 36;
-					if (currentFrame.position.x == 144) {
-						bow_pulled = true;
-						//arrows.push_back(new Arrow(bow_S.getPosition(), sandbox));
+					m_currentFrame.position.x += 36;
+					if (m_currentFrame.position.x == 144) {
+						m_bowPulled = true;
+						//m_arrows.push_back(new Arrow(m_bowS.getPosition(), m_sandbox));
 					}
-					currentFrame.size.x = 36;
-					animationTimer.restart();
-					bow_S.setTextureRect(currentFrame);
+					m_currentFrame.size.x = 36;
+					m_animationTimer.restart();
+					m_bowS.setTextureRect(m_currentFrame);
 				}
 			}
 		}
-		else if (side_of_attack == PLAYER_ANIMATION_STATES::MOVING_LEFT) {
-			if (animationTimer.getElapsedTime().asSeconds() >= 0.1f) {
-				if (!bow_pulled && Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
-					currentFrame.position.y = 0;
+		else if (m_sideOfAttack == PLAYER_ANIMATION_STATES::MOVING_LEFT) {
+			if (m_animationTimer.getElapsedTime().asSeconds() >= 0.1f) {
+				if (!m_bowPulled && Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
+					m_currentFrame.position.y = 0;
 					
-					if (currentFrame.position.x == 36) {
-						arrows.push_back(new Arrow(bow_S.getPosition(), side_of_attack, sandbox, enemies));
+					if (m_currentFrame.position.x == 36) {
+						m_arrows.push_back(new Arrow(m_bowS.getPosition(), m_sideOfAttack, m_sandbox, m_enemies));
 					}
-					currentFrame.position.x += 36;
-					if (currentFrame.position.x == 180) {
-  						bow_pulled = true;
+					m_currentFrame.position.x += 36;
+					if (m_currentFrame.position.x == 180) {
+  						m_bowPulled = true;
 					}
-					currentFrame.size.x = -36;
-					animationTimer.restart();
-					bow_S.setTextureRect(currentFrame);
+					m_currentFrame.size.x = -36;
+					m_animationTimer.restart();
+					m_bowS.setTextureRect(m_currentFrame);
 				}
 			}
 		}
@@ -115,74 +115,74 @@
 	
 	void Bow::updateProjectiles(){
 		bool erased = false;
-		for (int i = 0; i < arrows.size(); i++) {
+		for (int i = 0; i < m_arrows.size(); i++) {
 			erased = false;
-			arrows[i]->update();
-			if (arrows[i]->isFlying() && !arrows[i]->isStuck()) {
-				if (arrows[i]->updateHit()) {
-					arrows.erase(arrows.begin() + i);
+			m_arrows[i]->update();
+			if (m_arrows[i]->isFlying() && !m_arrows[i]->isStuck()) {
+				if (m_arrows[i]->updateHit()) {
+					m_arrows.erase(m_arrows.begin() + i);
 					erased = true;
 				}
 				if (!erased) {
-					arrows[i]->updateCollision();
+					m_arrows[i]->updateCollision();
 				}
 			}
 		}
 	}
 	
 	void Bow::render(RenderTarget& target){
-		target.draw(bow_S);
+		target.draw(m_bowS);
 	}
 	
 	void Bow::renderProjectiles(RenderTarget& target){
-		for (auto& i : arrows) {
+		for (auto& i : m_arrows) {
 			i->render(target);
 		}
 	}
 	
-	void Bow::attack(short side_attack, Vector2f mouse_pos, FloatRect view_cords, bool is_btn_pressed){
-		this->side_of_attack = side_attack;
+	void Bow::attack(short sideAttack, Vector2f mousePos, FloatRect viewCords, bool isBtnPressed){
+		this->m_sideOfAttack = sideAttack;
 		
-		arrow_dir = Vector2f(mouse_pos.x + (view_cords.position.x - view_cords.size.x / 2), mouse_pos.y + (view_cords.position.y - view_cords.size.y / 2));
+		m_arrowDir = Vector2f(mousePos.x + (viewCords.position.x - viewCords.size.x / 2), mousePos.y + (viewCords.position.y - viewCords.size.y / 2));
 
 		
-		if (is_btn_pressed) {
-			if (animationTimer.getElapsedTime().asSeconds() >= 0.1f) {
+		if (isBtnPressed) {
+			if (m_animationTimer.getElapsedTime().asSeconds() >= 0.1f) {
 				
-				if (arrows.size() > 30) {
-					delete arrows[0];
-					arrows.erase(arrows.begin());
+				if (m_arrows.size() > 30) {
+					delete m_arrows[0];
+					m_arrows.erase(m_arrows.begin());
 				}
 			}
 		}
 		else {
-			bow_pulled = false;
-			if (side_of_attack == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
-				if (currentFrame.position.x == 144) {
-					arrows[arrows.size() - 1]->letOff(arrow_dir);
+			m_bowPulled = false;
+			if (m_sideOfAttack == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
+				if (m_currentFrame.position.x == 144) {
+					m_arrows[m_arrows.size() - 1]->letOff(m_arrowDir);
 				}
 				else {
-					if (arrows.size() != 0 && !arrows[arrows.size() - 1]->isFlying()) {
-						delete arrows[arrows.size() - 1];
-						arrows.erase(arrows.begin() + arrows.size() - 1);
+					if (m_arrows.size() != 0 && !m_arrows[m_arrows.size() - 1]->isFlying()) {
+						delete m_arrows[m_arrows.size() - 1];
+						m_arrows.erase(m_arrows.begin() + m_arrows.size() - 1);
 					}
 				}
-				currentFrame.position.x = 0;
-				currentFrame.size.x = 36;
+				m_currentFrame.position.x = 0;
+				m_currentFrame.size.x = 36;
 			}
 			else {
-				if (currentFrame.position.x == 180) {
-					arrows[arrows.size() - 1]->letOff(arrow_dir);
+				if (m_currentFrame.position.x == 180) {
+					m_arrows[m_arrows.size() - 1]->letOff(m_arrowDir);
 				}
 				else {
-					if (arrows.size() != 0 && !arrows[arrows.size() - 1]->isFlying()) {
-						delete arrows[arrows.size() - 1];
-						arrows.erase(arrows.begin() + arrows.size() - 1);
+					if (m_arrows.size() != 0 && !m_arrows[m_arrows.size() - 1]->isFlying()) {
+						delete m_arrows[m_arrows.size() - 1];
+						m_arrows.erase(m_arrows.begin() + m_arrows.size() - 1);
 					}
 				}
-				currentFrame.position.x = 36;
-				currentFrame.size.x = -36;
+				m_currentFrame.position.x = 36;
+				m_currentFrame.size.x = -36;
 			}
-			bow_S.setTextureRect(currentFrame);
+			m_bowS.setTextureRect(m_currentFrame);
 		}
 	}

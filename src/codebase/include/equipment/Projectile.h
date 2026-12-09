@@ -11,22 +11,22 @@ using namespace::sf;
 
 class Projectile{
 private:
-	TileMap* sandbox;
+	TileMap* m_sandbox;
 
-	Texture projectile_T;
-	Sprite projectile_S{ Environment::dummyTexture };
+	Texture m_projectileT;
+	Sprite m_projectileS{ Environment::dummyTexture };
 
-	vector<vector<Enemy*>*> enemies;
+	vector<vector<Enemy*>*> m_enemies;
 
-	float speed;
-	Vector2f dest_pos;
-	Vector2f norm_s;
+	float m_speed;
+	Vector2f m_destPos;
+	Vector2f m_normS;
 
 	void initTexture();
-	void initSprite(Vector2f init_pos);
+	void initSprite(Vector2f initPos);
 	void initVariables();
 public:
-	Projectile(Vector2f init_pos, Vector2f dest_pos, TileMap* sandbox_, const vector<vector<Enemy*>*>& enemies_);
+	Projectile(Vector2f initPos, Vector2f destPos, TileMap* p_sandbox, const vector<vector<Enemy*>*>& p_enemies);
 
 	void update();
 	bool updateCollision();

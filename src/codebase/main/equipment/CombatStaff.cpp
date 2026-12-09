@@ -1,104 +1,104 @@
 #include "stdafx.h"
 #include "equipment/CombatStaff.h"
 
-    CombatStaff::CombatStaff(Vector2f player_position, FloatRect player_bounds, TileMap* sandbox_, 
-        const vector<vector<Enemy*>*>& enemies_, GeneralInfo* p_info_)
-        :enemies(enemies_), sandbox(sandbox_), p_info(p_info_) {
+    CombatStaff::CombatStaff(Vector2f playerPosition, FloatRect playerBounds, TileMap* p_sandbox,
+                             const vector<vector<Enemy*>*>& p_enemies, GeneralInfo* p_pInfo)
+        :m_enemies(p_enemies), m_sandbox(p_sandbox), m_pInfo(p_pInfo) {
         initTexture();
-        initSprite(player_position, player_bounds);
+        initSprite(playerPosition, playerBounds);
         initVariables();
     }
 
     void CombatStaff::initTexture(){
-        if (!staff_T.loadFromFile("Textures/Weapons/staff1.png")) {
+        if (!m_staffT.loadFromFile("Textures/Weapons/staff1.png")) {
             std::cout << "Error -> Sword -> couldn't load staff texture" << std::endl;
         }
     }
     
-    void CombatStaff::initSprite(Vector2f player_position, FloatRect player_bounds){
-        staff_S.setTexture(staff_T);
-        currentFrame = IntRect(sf::Vector2i(0, 0), sf::Vector2i(18, 71));
-        staff_S.setTextureRect(currentFrame);
-        staff_S.setOrigin(sf::Vector2f(6, 42));
-        staff_S.setPosition(sf::Vector2f(player_position.x + 21, player_position.y + 43));
+    void CombatStaff::initSprite(Vector2f playerPosition, FloatRect playerBounds){
+        m_staffS.setTexture(m_staffT);
+        m_currentFrame = IntRect(sf::Vector2i(0, 0), sf::Vector2i(18, 71));
+        m_staffS.setTextureRect(m_currentFrame);
+        m_staffS.setOrigin(sf::Vector2f(6, 42));
+        m_staffS.setPosition(sf::Vector2f(playerPosition.x + 21, playerPosition.y + 43));
     }
     
     void CombatStaff::initVariables(){
-        attack_activation = false;
-        side_of_attack = 0;
-        previous_side = 0;
+        m_attackActivation = false;
+        m_sideOfAttack = 0;
+        m_previousSide = 0;
     }
     
     void CombatStaff::initAnimation(){
-        animationTimer.restart();
+        m_animationTimer.restart();
     }
     
     void CombatStaff::render(RenderTarget& target){
-        target.draw(staff_S);
+        target.draw(m_staffS);
     }
 
     void CombatStaff::renderProjectiles(RenderTarget& target){
-        for (auto& i : projectiles) {
+        for (auto& i : m_projectiles) {
             i->render(target);
         }
     }
     
-    void CombatStaff::update(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords){
-        updatePosition(player_position, player_side, window, view_cords);
+    void CombatStaff::update(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords){
+        updatePosition(playerPosition, playerSide, window, viewCords);
         updateAnimation();
     }
 
-    void CombatStaff::updatePosition(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords){
-        if (player_side == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
-            currentFrame.size.x = 18.f;
-            if (previous_side == 0) {
-                previous_side = 1;
-                currentFrame.position.x = 0.f;
+    void CombatStaff::updatePosition(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords){
+        if (playerSide == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
+            m_currentFrame.size.x = 18.f;
+            if (m_previousSide == 0) {
+                m_previousSide = 1;
+                m_currentFrame.position.x = 0.f;
             }
-            staff_S.setOrigin(sf::Vector2f(6, 42));
-            staff_S.setTextureRect(currentFrame);
-            staff_S.setPosition(sf::Vector2f(player_position.x + 21, player_position.y + 43));
+            m_staffS.setOrigin(sf::Vector2f(6, 42));
+            m_staffS.setTextureRect(m_currentFrame);
+            m_staffS.setPosition(sf::Vector2f(playerPosition.x + 21, playerPosition.y + 43));
         }
         else {
-            if (previous_side == 1) {
-                previous_side = 0;
-                currentFrame.position.x = 18.f;
+            if (m_previousSide == 1) {
+                m_previousSide = 0;
+                m_currentFrame.position.x = 18.f;
             }
-            currentFrame.size.x = -18.f;
-            staff_S.setOrigin(sf::Vector2f(12, 42));
-            staff_S.setTextureRect(currentFrame);
+            m_currentFrame.size.x = -18.f;
+            m_staffS.setOrigin(sf::Vector2f(12, 42));
+            m_staffS.setTextureRect(m_currentFrame);
             //21-82
-            staff_S.setPosition(sf::Vector2f(player_position.x + 27, player_position.y + 43));
+            m_staffS.setPosition(sf::Vector2f(playerPosition.x + 27, playerPosition.y + 43));
         }
     }
     
     void CombatStaff::updateAnimation(){
-        if (attack_activation) {
-            if (side_of_attack == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
-                if (animationTimer.getElapsedTime().asSeconds() >= 0.04f) {
-                    currentFrame.position.y = 0;
-                    currentFrame.position.x += 18;
+        if (m_attackActivation) {
+            if (m_sideOfAttack == PLAYER_ANIMATION_STATES::MOVING_RIGHT) {
+                if (m_animationTimer.getElapsedTime().asSeconds() >= 0.04f) {
+                    m_currentFrame.position.y = 0;
+                    m_currentFrame.position.x += 18;
 
-                    if (currentFrame.position.x >= 72.f) {
-                        currentFrame.position.x = 0.f;
-                        attack_activation = false;
+                    if (m_currentFrame.position.x >= 72.f) {
+                        m_currentFrame.position.x = 0.f;
+                        m_attackActivation = false;
                     }
-                    currentFrame.size.x = 18;
-                    animationTimer.restart();
-                    staff_S.setTextureRect(currentFrame);
+                    m_currentFrame.size.x = 18;
+                    m_animationTimer.restart();
+                    m_staffS.setTextureRect(m_currentFrame);
                 }
             }
-            else if (side_of_attack == PLAYER_ANIMATION_STATES::MOVING_LEFT) {
-                if (animationTimer.getElapsedTime().asSeconds() >= 0.04f) {
-                    currentFrame.position.y = 0;
-                    currentFrame.position.x += 18;
-                    if (currentFrame.position.x >= 90.f) {
-                        currentFrame.position.x = 18.f;
-                        attack_activation = false;
+            else if (m_sideOfAttack == PLAYER_ANIMATION_STATES::MOVING_LEFT) {
+                if (m_animationTimer.getElapsedTime().asSeconds() >= 0.04f) {
+                    m_currentFrame.position.y = 0;
+                    m_currentFrame.position.x += 18;
+                    if (m_currentFrame.position.x >= 90.f) {
+                        m_currentFrame.position.x = 18.f;
+                        m_attackActivation = false;
                     }
-                    currentFrame.size.x = -18;
-                    animationTimer.restart();
-                    staff_S.setTextureRect(currentFrame);
+                    m_currentFrame.size.x = -18;
+                    m_animationTimer.restart();
+                    m_staffS.setTextureRect(m_currentFrame);
                 }
             }
         }
@@ -106,42 +106,42 @@
 
     void CombatStaff::updateProjectiles(){
         bool erased = false;
-        for (int i = 0; i < projectiles.size(); i++) {
-            projectiles[i]->update();
+        for (int i = 0; i < m_projectiles.size(); i++) {
+            m_projectiles[i]->update();
             erased = false;
-            if (projectiles[i]->updateHit()) {
-                projectiles.erase(projectiles.begin() + i);
+            if (m_projectiles[i]->updateHit()) {
+                m_projectiles.erase(m_projectiles.begin() + i);
                     erased = true;
             }
             if (!erased) {
-                if (projectiles[i]->updateCollision()) {
-                    delete* (projectiles.begin() + i);
-                    projectiles.erase(projectiles.begin() + i);
+                if (m_projectiles[i]->updateCollision()) {
+                    delete* (m_projectiles.begin() + i);
+                    m_projectiles.erase(m_projectiles.begin() + i);
                 }
             }
         }
     }
     
-    void CombatStaff::attack(short side_attack, Vector2f mouse_pos, FloatRect view_cords, bool is_btn_pressed){
-        if (is_btn_pressed) {
-            this->side_of_attack = side_attack;
-            attack_activation = true;
-            if (animationTimer.getElapsedTime().asSeconds() >= 0.04f) {
-                if (projectiles.size() > 30) {
-                    delete projectiles[0];
-                    projectiles.erase(projectiles.begin());
+    void CombatStaff::attack(short sideAttack, Vector2f mousePos, FloatRect viewCords, bool isBtnPressed){
+        if (isBtnPressed) {
+            this->m_sideOfAttack = sideAttack;
+            m_attackActivation = true;
+            if (m_animationTimer.getElapsedTime().asSeconds() >= 0.04f) {
+                if (m_projectiles.size() > 30) {
+                    delete m_projectiles[0];
+                    m_projectiles.erase(m_projectiles.begin());
                 }
-                if (p_info->changeMana(-8)) {
-                    projectiles.push_back(new Projectile(staff_S.getPosition()
-                        , Vector2f(mouse_pos.x + (view_cords.position.x - view_cords.size.x / 2)
-                            , mouse_pos.y + (view_cords.position.y - view_cords.size.y / 2)), sandbox
-                        , enemies));
-                    p_info->setManaUtilisation(true);
+                if (m_pInfo->changeMana(-8)) {
+                    m_projectiles.push_back(new Projectile(m_staffS.getPosition()
+                        , Vector2f(mousePos.x + (viewCords.position.x - viewCords.size.x / 2)
+                            , mousePos.y + (viewCords.position.y - viewCords.size.y / 2)), m_sandbox
+                        , m_enemies));
+                    m_pInfo->setManaUtilisation(true);
                 }
             }
         }
         else {
-            p_info->setManaUtilisation(false);
+            m_pInfo->setManaUtilisation(false);
         }
     }
     

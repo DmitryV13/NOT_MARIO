@@ -4,6 +4,9 @@
     <!-- If the SFML_DIR environment variable is set, it is used; otherwise, the directory in the user's profile is used. -->
     <SfmlDir Condition="'$(SFML_DIR)' != ''">$([MSBuild]::EnsureTrailingSlash('$(SFML_DIR)'))</SfmlDir>
     <SfmlDir Condition="'$(SFML_DIR)' == ''">$(USERPROFILE)\libraries\SFML-$(SfmlVersion)\</SfmlDir>
+	<!-- Enable Clang-Tidy -->
+	<EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+	<RunCodeAnalysis>false</RunCodeAnalysis>
   </PropertyGroup>
 
   <!-- Download SFML before building if it is not already present. -->

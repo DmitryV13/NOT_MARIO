@@ -14,38 +14,38 @@ using namespace::sf;
 
 class Bow : public Weapon{
 private:
-	TileMap* sandbox;
+	TileMap* m_sandbox;
 
-	Texture bow_T;
-	Sprite bow_S{ Environment::dummyTexture };
+	Texture m_bowT;
+	Sprite m_bowS{ Environment::dummyTexture };
 
-	vector<vector<Enemy*>*> enemies;
+	vector<vector<Enemy*>*> m_enemies;
 
-	IntRect currentFrame;
-	Clock animationTimer;
+	IntRect m_currentFrame;
+	Clock m_animationTimer;
 
-	vector<Arrow*> arrows;
-	Vector2f arrow_dir;
+	vector<Arrow*> m_arrows;
+	Vector2f m_arrowDir;
 
 
-	bool bow_pulled;
-	float rot_angle;
-	short animationState;
-	bool animationSwitch;
-	bool attack_activation;
-	short side_of_attack;
-	short previous_side;
+	bool m_bowPulled;
+	float m_rotAngle;
+	short m_animationState;
+	bool m_animationSwitch;
+	bool m_attackActivation;
+	short m_sideOfAttack;
+	short m_previousSide;
 
 	void initTexture();
-	void initSprite(Vector2f player_position, FloatRect player_bounds);
+	void initSprite(Vector2f playerPosition, FloatRect playerBounds);
 	void initVariables();
 	void initAnimation();
 
 public:
-	Bow(Vector2f player_position, FloatRect player_bounds, TileMap* sandbox_, const vector<vector<Enemy*>*>& enemies_);
+	Bow(Vector2f playerPosition, FloatRect playerBounds, TileMap* p_sandbox, const vector<vector<Enemy*>*>& p_enemies);
 
-	void update(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords) override;
-	void updatePosition(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords);
+	void update(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords) override;
+	void updatePosition(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords);
 	void updateArrowPosition();
 	void updateAnimation();
 	void updateProjectiles();
@@ -53,6 +53,6 @@ public:
 	void render(RenderTarget& target) override;
 	void renderProjectiles(RenderTarget& target) override;
 
-	void attack(short side_attack, Vector2f mouse_pos, FloatRect view_cords, bool is_btn_pressed) override;
+	void attack(short sideAttack, Vector2f mousePos, FloatRect viewCords, bool isBtnPressed) override;
 };
 

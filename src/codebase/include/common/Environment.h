@@ -6,8 +6,8 @@ namespace Environment {
     extern sf::Texture dummyTexture;
     extern sf::Font defaultFont;
     extern sf::Color defaultColor;
-    extern double screen_width;
-    extern double screen_height;
+    extern double screenWidth;
+    extern double screenHeight;
     
     // getters
     sf::Texture& getDummyTexture();

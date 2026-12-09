@@ -14,43 +14,43 @@ using namespace::sf;
 
 class CombatStaff : public Weapon{
 private:
-	GeneralInfo* p_info;
-	TileMap* sandbox;
+	GeneralInfo* m_pInfo;
+	TileMap* m_sandbox;
 
-	Texture staff_T;
-	Sprite staff_S{ Environment::dummyTexture };
+	Texture m_staffT;
+	Sprite m_staffS{ Environment::dummyTexture };
 
-	vector<vector<Enemy*>*> enemies;
+	vector<vector<Enemy*>*> m_enemies;
 
-	IntRect currentFrame;
-	Clock animationTimer;
+	IntRect m_currentFrame;
+	Clock m_animationTimer;
 
-	vector<Projectile*> projectiles;
+	vector<Projectile*> m_projectiles;
 
 
-	short animationState;
-	bool animationSwitch;
-	bool attack_activation;
-	short side_of_attack;
-	short previous_side;
+	short m_animationState;
+	bool m_animationSwitch;
+	bool m_attackActivation;
+	short m_sideOfAttack;
+	short m_previousSide;
 
 	void initTexture();
-	void initSprite(Vector2f player_position, FloatRect player_bounds);
+	void initSprite(Vector2f playerPosition, FloatRect playerBounds);
 	void initVariables();
 	void initAnimation();
 
 public:
-	CombatStaff(Vector2f player_position, FloatRect player_bounds, TileMap* sandbox_,
-		const vector<vector<Enemy*>*>& enemies_, GeneralInfo* p_info_);
+	CombatStaff(Vector2f playerPosition, FloatRect playerBounds, TileMap* p_sandbox,
+		const vector<vector<Enemy*>*>& p_enemies, GeneralInfo* p_pInfo);
 
-	void update(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords) override;
-	void updatePosition(Vector2f player_position, short player_side, RenderWindow* window, FloatRect view_cords);
+	void update(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords) override;
+	void updatePosition(Vector2f playerPosition, short playerSide, RenderWindow* window, FloatRect viewCords);
 	void updateAnimation();
 	void updateProjectiles();
 
 	void render(RenderTarget& target) override;
 	void renderProjectiles(RenderTarget& target) override;
 
-	void attack(short side_attack, Vector2f mouse_pos, FloatRect view_cords, bool is_btn_pressed) override;
+	void attack(short sideAttack, Vector2f mousePos, FloatRect viewCords, bool isBtnPressed) override;
 };
 
